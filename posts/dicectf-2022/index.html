@@ -18,7 +18,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2022-02-07T08:01:00+07:00">
-    <meta property="article:modified_time" content="2023-02-23T18:03:33+07:00">
+    <meta property="article:modified_time" content="2025-11-16T10:05:30+07:00">
     <meta property="article:tag" content="Writeup">
     <meta property="article:tag" content="DiceCTF">
     <meta property="article:tag" content="Web">
@@ -41,7 +41,7 @@
             "@type": "WebPage",
             "@id": "https:\/\/chovid99.github.io\/posts\/dicectf-2022\/"
         },"image": ["https:\/\/chovid99.github.io\/C99-web-card.png"],"genre": "posts","keywords": "Writeup, DiceCTF, web, rsa, crypto, wasm, pwn, rop, format string, 2022","wordcount":  1660 ,
-        "url": "https:\/\/chovid99.github.io\/posts\/dicectf-2022\/","datePublished": "2022-02-07T08:01:00+07:00","dateModified": "2023-02-23T18:03:33+07:00","publisher": {
+        "url": "https:\/\/chovid99.github.io\/posts\/dicectf-2022\/","datePublished": "2022-02-07T08:01:00+07:00","dateModified": "2025-11-16T10:05:30+07:00","publisher": {
             "@type": "Organization",
             "name": "Chovid99","logo": "https:\/\/chovid99.github.io\/C99-Black3.png"},"author": {
                 "@type": "Person",
@@ -263,7 +263,8 @@
         alt="https://i.imgur.com/XQQLrZC.png"
         title="https://i.imgur.com/XQQLrZC.png" /></p>
 <blockquote>
-<p>Flag: dice{1_d00r_y0u_d00r_w3_a11_d00r_f0r_1_d00r}</p></blockquote>
+<p>Flag: dice{1_d00r_y0u_d00r_w3_a11_d00r_f0r_1_d00r}</p>
+</blockquote>
 <h1 id="pwn">Pwn</h1>
 <h2 id="interview-opportunity">interview-opportunity</h2>
 <p>We were given a binary file and libc file. Using Ghidra, we can see the decompiled code.</p>
@@ -397,7 +398,8 @@
         alt="https://i.imgur.com/uWhMBJd.png"
         title="https://i.imgur.com/uWhMBJd.png" /></p>
 <blockquote>
-<p>Flag: dice{0ur_f16h7_70_b347_p3rf3c7_blu3_5h4ll_c0n71nu3}</p></blockquote>
+<p>Flag: dice{0ur_f16h7_70_b347_p3rf3c7_blu3_5h4ll_c0n71nu3}</p>
+</blockquote>
 <h1 id="rev">Rev</h1>
 <h2 id="flagle">flagle</h2>
 <figure><a class="lightgallery" href="https://i.imgur.com/JPl4t8a.png" title="https://i.imgur.com/JPl4t8a.png" data-thumbnail="https://i.imgur.com/JPl4t8a.png" data-sub-html="<h2>Flagle interface</h2>">
@@ -662,7 +664,8 @@ From our deduction, we can conclude that basically, what it do is:</li>
 </div><p>With some bruteforcing, we can found that the sixth word is <strong>T$r3}</strong>.</p>
 <p>Finally, we recover all the words, and just concatenate all of it as once, and submit it as the flag.</p>
 <blockquote>
-<p>Flag: dice{F!3lDd0Nu7cwrapm@x!MT$r3}</p></blockquote>
+<p>Flag: dice{F!3lDd0Nu7cwrapm@x!MT$r3}</p>
+</blockquote>
 <h1 id="crypto">Crypto</h1>
 <h2 id="baby-rsa">baby-rsa</h2>
 <p>We were given this file</p>
@@ -775,7 +778,8 @@ However, $GCD(e, phi)$ is small enough, where we can easily find the $nth_root$ 
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p>Flag: dice{cado-and-sage-say-hello}</p></blockquote>
+<p>Flag: dice{cado-and-sage-say-hello}</p>
+</blockquote>
 <h1 id="social-media">Social Media</h1>
 <p>Follow me on <a href="https://twitter.com/chovid99" target="_blank" rel="noopener noreffer ">twitter</a></p>
 </div><div class="post-footer" id="post-footer">

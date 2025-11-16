@@ -1707,7 +1707,8 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p><strong>Flag: CJ2023{95b7d2fa59d0fc9372d62b83b5250bc2}</strong></p></blockquote>
+<p><strong>Flag: CJ2023{95b7d2fa59d0fc9372d62b83b5250bc2}</strong></p>
+</blockquote>
 <h2 id="pinkeye">pinkeye</h2>
 <div class="details admonition quote open">
         <div class="details-summary admonition-title">
@@ -1750,7 +1751,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span><span class="lnt">21
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-Dockerfile" data-lang="Dockerfile"><span class="line"><span class="cl"><span class="k">FROM</span><span class="s"> ubuntu:22.04</span><span class="err">
+<pre tabindex="0" class="chroma"><code class="language-Dockerfile" data-lang="Dockerfile"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:22.04</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ENV</span> DEBIAN_FRONTEND noninteractive<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
@@ -1766,9 +1767,9 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> <span class="nb">echo</span> <span class="s1">&#39;CJ2023{test_flag}&#39;</span> &gt; /flag-<span class="sb">`</span>tr -dc A-Za-z0-9 &lt; /dev/urandom <span class="p">|</span> head -c 20<span class="sb">`</span>.txt<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">WORKDIR</span><span class="s"> /app</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">EXPOSE</span><span class="s"> 13337</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">EXPOSE</span><span class="w"> </span><span class="s">13337</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">CMD</span> /ynetd -p <span class="m">13337</span> <span class="s2">&#34;timeout 60 python3 -u ./runner.py 2&gt;/dev/null&#34;</span><span class="err">
 </span></span></span></code></pre></td></tr></table>
@@ -2745,7 +2746,8 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p><strong>Flag: CJ2023{80cf59c8fe2fc802b5fc532cb2a3843f}</strong></p></blockquote>
+<p><strong>Flag: CJ2023{80cf59c8fe2fc802b5fc532cb2a3843f}</strong></p>
+</blockquote>
 <h2 id="sorearm">sorearm</h2>
 <div class="details admonition quote open">
         <div class="details-summary admonition-title">
@@ -2948,7 +2950,8 @@ After this validation, it will return to use the contents of the chunk.</li>
 </div>
 </div><p>Notice that I incremented the <code>system</code> gadget address by 1, because somehow there is an alignment in ARM32 CPU instruction which sometimes requires us to shift the address of the gadget a little up or down.</p>
 <blockquote>
-<p><strong>Flag: CJ2023{6fb2ad4fe1019c980a3d67b6754733ec}</strong></p></blockquote>
+<p><strong>Flag: CJ2023{6fb2ad4fe1019c980a3d67b6754733ec}</strong></p>
+</blockquote>
 <h1 id="crypto">Crypto</h1>
 <h2 id="daruma">daruma</h2>
 <div class="details admonition quote open">
@@ -3237,7 +3240,8 @@ $$</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p><strong>Flag: CJ2023{dont_roll_your_own_crypto_part_xxxxx_idk}</strong></p></blockquote>
+<p><strong>Flag: CJ2023{dont_roll_your_own_crypto_part_xxxxx_idk}</strong></p>
+</blockquote>
 <h2 id="chokaro">chokaro</h2>
 <div class="details admonition quote open">
         <div class="details-summary admonition-title">
@@ -3465,7 +3469,8 @@ $$</p>
 </div><p>After running the script for a while, parameters $a=10$ and $b=18$ produce the correct QRCode image.</p>
 <img src="https://i.imgur.com/5zRAFdt.png"/>
 <blockquote>
-<p><strong>Flag: CJ2023{small_exercise_to_start_your_day_:D}</strong></p></blockquote>
+<p><strong>Flag: CJ2023{small_exercise_to_start_your_day_:D}</strong></p>
+</blockquote>
 <h1 id="social-media">Social Media</h1>
 <p>Follow me on <a href="https://twitter.com/chovid99" target="_blank" rel="noopener noreffer ">twitter</a></p>
 </div><div class="post-footer" id="post-footer">
