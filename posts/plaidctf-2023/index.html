@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>Plaid CTF 2023 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="Plaid CTF 2023">
-  <meta name="twitter:description" content="Writeup for Pwn challenges in PlaidCTF 2023">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="Plaid CTF 2023">
+	<meta name="twitter:description" content="Writeup for Pwn challenges in PlaidCTF 2023">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/plaidctf-2023/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="Plaid CTF 2023">
-  <meta property="og:description" content="Writeup for Pwn challenges in PlaidCTF 2023">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2023-04-17T04:00:36+07:00">
-    <meta property="article:modified_time" content="2023-04-19T12:10:09+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="PlaidCTF">
-    <meta property="article:tag" content="Pwn">
-    <meta property="article:tag" content="Web">
-    <meta property="article:tag" content="Heap">
-    <meta property="article:tag" content="Postgresql">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="Plaid CTF 2023">
+	<meta property="og:description" content="Writeup for Pwn challenges in PlaidCTF 2023">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-04-17T04:00:36+07:00">
+		<meta property="article:modified_time" content="2023-04-19T12:10:09+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="PlaidCTF">
+		<meta property="article:tag" content="Pwn">
+		<meta property="article:tag" content="Web">
+		<meta property="article:tag" content="Heap">
+		<meta property="article:tag" content="Postgresql">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -728,7 +728,7 @@
 </span></span><span class="line"><span class="cl">    <span class="nx">transacting</span><span class="p">.</span><span class="nx">input</span><span class="o">?</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">&#39;action&#39;</span><span class="p">)</span> <span class="o">===</span> <span class="s1">&#39;notify&#39;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// TODO: progressively enhanced responses
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="p">(</span>
 </span></span><span class="line"><span class="cl">    <span class="o">&lt;</span><span class="nx">main</span><span class="o">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="o">&lt;</span><span class="nx">div</span> <span class="kr">class</span><span class="o">=</span><span class="s2">&#34;markets&#34;</span><span class="o">&gt;</span>
@@ -746,7 +746,7 @@
 </span></span><span class="line"><span class="cl">            <span class="kr">const</span> <span class="nx">watchingItem</span> <span class="o">=</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">data</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="nx">watchedItems</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">it</span><span class="p">.</span><span class="nx">kind</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">            <span class="c1">// hide or show the overlay based on whether we succeeded in watching
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="nx">createEffect</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">            <span class="nx">createEffect</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">              <span class="k">if</span> <span class="p">(</span><span class="nx">transactingHere</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="nx">pending</span> <span class="o">===</span> <span class="kc">true</span> <span class="o">&amp;&amp;</span> <span class="nx">transactingWatch</span><span class="p">())</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="nx">onCleanup</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nx">transactingHere</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="nx">error</span><span class="p">)</span> <span class="nx">showWatchOverlay</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
@@ -941,20 +941,20 @@
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="kr">__cdecl</span> <span class="nf">main</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">envp</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="n">FILE</span> <span class="o">*</span><span class="n">v3</span><span class="p">;</span> <span class="c1">// x19
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v4</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v5</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="n">v7</span><span class="p">[</span><span class="mi">8192</span><span class="p">];</span> <span class="c1">// [xsp+20h] [xbp-4060h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="n">v8</span><span class="p">[</span><span class="mi">8192</span><span class="p">];</span> <span class="c1">// [xsp+2020h] [xbp-2060h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="n">_QWORD</span> <span class="n">v9</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span> <span class="c1">// [xsp+4020h] [xbp-60h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v10</span><span class="p">;</span> <span class="c1">// [xsp+4050h] [xbp-30h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v11</span><span class="p">;</span> <span class="c1">// [xsp+4054h] [xbp-2Ch]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">size_t</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// [xsp+4058h] [xbp-28h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="n">FILE</span> <span class="o">*</span><span class="n">stream</span><span class="p">;</span> <span class="c1">// [xsp+4060h] [xbp-20h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="n">__pid_t</span> <span class="n">v14</span><span class="p">;</span> <span class="c1">// [xsp+4068h] [xbp-18h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v15</span><span class="p">;</span> <span class="c1">// [xsp+406Ch] [xbp-14h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">conn</span><span class="p">;</span> <span class="c1">// [xsp+4070h] [xbp-10h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v18</span><span class="p">;</span> <span class="c1">// [xsp+407Ch] [xbp-4h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v4</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v5</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">v7</span><span class="p">[</span><span class="mi">8192</span><span class="p">];</span> <span class="c1">// [xsp+20h] [xbp-4060h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">v8</span><span class="p">[</span><span class="mi">8192</span><span class="p">];</span> <span class="c1">// [xsp+2020h] [xbp-2060h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="n">_QWORD</span> <span class="n">v9</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span> <span class="c1">// [xsp+4020h] [xbp-60h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v10</span><span class="p">;</span> <span class="c1">// [xsp+4050h] [xbp-30h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v11</span><span class="p">;</span> <span class="c1">// [xsp+4054h] [xbp-2Ch]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">size_t</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// [xsp+4058h] [xbp-28h]
+</span></span></span><span class="line"><span class="cl">  <span class="n">FILE</span> <span class="o">*</span><span class="n">stream</span><span class="p">;</span> <span class="c1">// [xsp+4060h] [xbp-20h]
+</span></span></span><span class="line"><span class="cl">  <span class="n">__pid_t</span> <span class="n">v14</span><span class="p">;</span> <span class="c1">// [xsp+4068h] [xbp-18h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v15</span><span class="p">;</span> <span class="c1">// [xsp+406Ch] [xbp-14h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">conn</span><span class="p">;</span> <span class="c1">// [xsp+4070h] [xbp-10h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v18</span><span class="p">;</span> <span class="c1">// [xsp+407Ch] [xbp-4h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">v18</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nf">curl_global_init</span><span class="p">()</span> <span class="p">)</span>
 </span></span><span class="line"><span class="cl">  <span class="p">{</span>
@@ -1233,55 +1233,55 @@
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kr">__int64</span> <span class="kr">__fastcall</span> <span class="nf">perform_hooks</span><span class="p">(</span><span class="kr">__int64</span> <span class="n">conn</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="n">qs</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">kind</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="n">FILE</span> <span class="o">*</span><span class="n">v3</span><span class="p">;</span> <span class="c1">// x19
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v4</span><span class="p">;</span> <span class="c1">// x20
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v5</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">result</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="n">_QWORD</span> <span class="o">*</span><span class="n">v7</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">void</span> <span class="o">*</span><span class="n">v8</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">void</span> <span class="o">*</span><span class="n">v9</span><span class="p">;</span> <span class="c1">// x19
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">v10</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="n">_QWORD</span> <span class="o">*</span><span class="n">v11</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v13</span><span class="p">;</span> <span class="c1">// w0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v14</span><span class="p">;</span> <span class="c1">// x0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v15</span><span class="p">[</span><span class="mi">29</span><span class="p">];</span> <span class="c1">// [xsp+0h] [xbp+0h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">kind_</span><span class="p">;</span> <span class="c1">// [xsp+E8h] [xbp+E8h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="o">*</span><span class="n">qs_</span><span class="p">;</span> <span class="c1">// [xsp+F0h] [xbp+F0h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">conn_</span><span class="p">;</span> <span class="c1">// [xsp+F8h] [xbp+F8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v19</span><span class="p">;</span> <span class="c1">// [xsp+108h] [xbp+108h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="o">*</span><span class="n">qs__</span><span class="p">;</span> <span class="c1">// [xsp+110h] [xbp+110h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v21</span><span class="p">;</span> <span class="c1">// [xsp+118h] [xbp+118h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">size_t</span> <span class="n">qs_len</span><span class="p">;</span> <span class="c1">// [xsp+120h] [xbp+120h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">size_t</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// [xsp+128h] [xbp+128h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v24</span><span class="p">;</span> <span class="c1">// [xsp+130h] [xbp+130h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v25</span><span class="p">;</span> <span class="c1">// [xsp+134h] [xbp+134h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v26</span><span class="p">;</span> <span class="c1">// [xsp+138h] [xbp+138h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v27</span><span class="p">;</span> <span class="c1">// [xsp+13Ch] [xbp+13Ch]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">headers</span><span class="p">;</span> <span class="c1">// [xsp+140h] [xbp+140h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v29</span><span class="p">;</span> <span class="c1">// [xsp+148h] [xbp+148h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v30</span><span class="p">;</span> <span class="c1">// [xsp+150h] [xbp+150h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v31</span><span class="p">;</span> <span class="c1">// [xsp+158h] [xbp+158h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v32</span><span class="p">;</span> <span class="c1">// [xsp+15Ch] [xbp+15Ch]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v33</span><span class="p">;</span> <span class="c1">// [xsp+160h] [xbp+160h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v34</span><span class="p">;</span> <span class="c1">// [xsp+164h] [xbp+164h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v35</span><span class="p">;</span> <span class="c1">// [xsp+168h] [xbp+168h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v36</span><span class="p">;</span> <span class="c1">// [xsp+16Ch] [xbp+16Ch]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v37</span><span class="p">;</span> <span class="c1">// [xsp+170h] [xbp+170h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">v38</span><span class="p">;</span> <span class="c1">// [xsp+174h] [xbp+174h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v39</span><span class="p">;</span> <span class="c1">// [xsp+178h] [xbp+178h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="o">*</span><span class="n">resp_headers</span><span class="p">;</span> <span class="c1">// [xsp+180h] [xbp+180h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v41</span><span class="p">;</span> <span class="c1">// [xsp+188h] [xbp+188h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="o">*</span><span class="n">targets</span><span class="p">;</span> <span class="c1">// [xsp+190h] [xbp+190h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v43</span><span class="p">;</span> <span class="c1">// [xsp+198h] [xbp+198h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="o">*</span><span class="n">secrets</span><span class="p">;</span> <span class="c1">// [xsp+1A0h] [xbp+1A0h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kr">__int64</span> <span class="n">v45</span><span class="p">;</span> <span class="c1">// [xsp+1A8h] [xbp+1A8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">void</span> <span class="o">*</span><span class="n">v46</span><span class="p">;</span> <span class="c1">// [xsp+1B0h] [xbp+1B0h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">size_t</span> <span class="n">num_hooks</span><span class="p">;</span> <span class="c1">// [xsp+1B8h] [xbp+1B8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [xsp+1C0h] [xbp+1C0h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">j</span><span class="p">;</span> <span class="c1">// [xsp+1C4h] [xbp+1C4h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">k</span><span class="p">;</span> <span class="c1">// [xsp+1C8h] [xbp+1C8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">m</span><span class="p">;</span> <span class="c1">// [xsp+1CCh] [xbp+1CCh]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v4</span><span class="p">;</span> <span class="c1">// x20
+</span></span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">v5</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">result</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="n">_QWORD</span> <span class="o">*</span><span class="n">v7</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kt">void</span> <span class="o">*</span><span class="n">v8</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kt">void</span> <span class="o">*</span><span class="n">v9</span><span class="p">;</span> <span class="c1">// x19
+</span></span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">v10</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="n">_QWORD</span> <span class="o">*</span><span class="n">v11</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v13</span><span class="p">;</span> <span class="c1">// w0
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v14</span><span class="p">;</span> <span class="c1">// x0
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v15</span><span class="p">[</span><span class="mi">29</span><span class="p">];</span> <span class="c1">// [xsp+0h] [xbp+0h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">kind_</span><span class="p">;</span> <span class="c1">// [xsp+E8h] [xbp+E8h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="o">*</span><span class="n">qs_</span><span class="p">;</span> <span class="c1">// [xsp+F0h] [xbp+F0h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">conn_</span><span class="p">;</span> <span class="c1">// [xsp+F8h] [xbp+F8h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v19</span><span class="p">;</span> <span class="c1">// [xsp+108h] [xbp+108h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="o">*</span><span class="n">qs__</span><span class="p">;</span> <span class="c1">// [xsp+110h] [xbp+110h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v21</span><span class="p">;</span> <span class="c1">// [xsp+118h] [xbp+118h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">size_t</span> <span class="n">qs_len</span><span class="p">;</span> <span class="c1">// [xsp+120h] [xbp+120h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">size_t</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// [xsp+128h] [xbp+128h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v24</span><span class="p">;</span> <span class="c1">// [xsp+130h] [xbp+130h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v25</span><span class="p">;</span> <span class="c1">// [xsp+134h] [xbp+134h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v26</span><span class="p">;</span> <span class="c1">// [xsp+138h] [xbp+138h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v27</span><span class="p">;</span> <span class="c1">// [xsp+13Ch] [xbp+13Ch]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">headers</span><span class="p">;</span> <span class="c1">// [xsp+140h] [xbp+140h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v29</span><span class="p">;</span> <span class="c1">// [xsp+148h] [xbp+148h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v30</span><span class="p">;</span> <span class="c1">// [xsp+150h] [xbp+150h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v31</span><span class="p">;</span> <span class="c1">// [xsp+158h] [xbp+158h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v32</span><span class="p">;</span> <span class="c1">// [xsp+15Ch] [xbp+15Ch]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v33</span><span class="p">;</span> <span class="c1">// [xsp+160h] [xbp+160h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v34</span><span class="p">;</span> <span class="c1">// [xsp+164h] [xbp+164h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v35</span><span class="p">;</span> <span class="c1">// [xsp+168h] [xbp+168h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v36</span><span class="p">;</span> <span class="c1">// [xsp+16Ch] [xbp+16Ch]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v37</span><span class="p">;</span> <span class="c1">// [xsp+170h] [xbp+170h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v38</span><span class="p">;</span> <span class="c1">// [xsp+174h] [xbp+174h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v39</span><span class="p">;</span> <span class="c1">// [xsp+178h] [xbp+178h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="o">*</span><span class="n">resp_headers</span><span class="p">;</span> <span class="c1">// [xsp+180h] [xbp+180h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v41</span><span class="p">;</span> <span class="c1">// [xsp+188h] [xbp+188h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="o">*</span><span class="n">targets</span><span class="p">;</span> <span class="c1">// [xsp+190h] [xbp+190h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v43</span><span class="p">;</span> <span class="c1">// [xsp+198h] [xbp+198h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="o">*</span><span class="n">secrets</span><span class="p">;</span> <span class="c1">// [xsp+1A0h] [xbp+1A0h]
+</span></span></span><span class="line"><span class="cl">  <span class="kr">__int64</span> <span class="n">v45</span><span class="p">;</span> <span class="c1">// [xsp+1A8h] [xbp+1A8h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">void</span> <span class="o">*</span><span class="n">v46</span><span class="p">;</span> <span class="c1">// [xsp+1B0h] [xbp+1B0h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">size_t</span> <span class="n">num_hooks</span><span class="p">;</span> <span class="c1">// [xsp+1B8h] [xbp+1B8h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [xsp+1C0h] [xbp+1C0h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">j</span><span class="p">;</span> <span class="c1">// [xsp+1C4h] [xbp+1C4h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">k</span><span class="p">;</span> <span class="c1">// [xsp+1C8h] [xbp+1C8h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">m</span><span class="p">;</span> <span class="c1">// [xsp+1CCh] [xbp+1CCh]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">conn_</span> <span class="o">=</span> <span class="n">conn</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">  <span class="n">qs_</span> <span class="o">=</span> <span class="n">qs</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">  <span class="n">kind_</span> <span class="o">=</span> <span class="n">kind</span><span class="p">;</span>
@@ -1355,21 +1355,21 @@
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="n">v38</span> <span class="o">=</span> <span class="mi">20012</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">20012LL</span><span class="p">,</span> <span class="n">upload_bytes_function</span><span class="p">);</span><span class="c1">// CURLOPT_READFUNCTION
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v37</span> <span class="o">=</span> <span class="mi">10009</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v37</span> <span class="o">=</span> <span class="mi">10009</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">10009LL</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">qs__</span><span class="p">);</span>    <span class="c1">// CURLOPT_READDATA
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v36</span> <span class="o">=</span> <span class="mi">47</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v36</span> <span class="o">=</span> <span class="mi">47</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">47LL</span><span class="p">,</span> <span class="mi">1LL</span><span class="p">);</span>         <span class="c1">// CURLOPT_POST
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v35</span> <span class="o">=</span> <span class="mi">10015</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v35</span> <span class="o">=</span> <span class="mi">10015</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">10015LL</span><span class="p">,</span> <span class="mi">0LL</span><span class="p">);</span>      <span class="c1">// CURLOPT_POSTFIELDS
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v34</span> <span class="o">=</span> <span class="mi">60</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v34</span> <span class="o">=</span> <span class="mi">60</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">60LL</span><span class="p">,</span> <span class="n">qs_len</span><span class="p">);</span>      <span class="c1">// CURLOPT_POSTFIELDSIZE
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v33</span> <span class="o">=</span> <span class="mi">20011</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v33</span> <span class="o">=</span> <span class="mi">20011</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">20011LL</span><span class="p">,</span> <span class="n">ignore_response_function</span><span class="p">);</span><span class="c1">// CURLOPT_WRITEFUNCTION
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v32</span> <span class="o">=</span> <span class="mi">10238</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v32</span> <span class="o">=</span> <span class="mi">10238</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">10238LL</span><span class="p">,</span> <span class="s">&#34;http&#34;</span><span class="p">);</span>   <span class="c1">// CURLOPT_DEFAULT_PROTOCOL
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="n">v31</span> <span class="o">=</span> <span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">v31</span> <span class="o">=</span> <span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">13LL</span><span class="p">,</span> <span class="mi">3LL</span><span class="p">);</span>         <span class="c1">// CURLOPT_TIMEOUT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="k">for</span> <span class="p">(</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">num_hooks</span> <span class="o">&gt;</span> <span class="n">j</span><span class="p">;</span> <span class="o">++</span><span class="n">j</span> <span class="p">)</span>
+</span></span></span><span class="line"><span class="cl">      <span class="k">for</span> <span class="p">(</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">num_hooks</span> <span class="o">&gt;</span> <span class="n">j</span><span class="p">;</span> <span class="o">++</span><span class="n">j</span> <span class="p">)</span>
 </span></span><span class="line"><span class="cl">      <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">v30</span> <span class="o">=</span> <span class="n">targets</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">        <span class="n">v29</span> <span class="o">=</span> <span class="n">secrets</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
@@ -1379,9 +1379,9 @@
 </span></span><span class="line"><span class="cl">          <span class="nf">__assert_fail</span><span class="p">(</span><span class="s">&#34;headers != NULL&#34;</span><span class="p">,</span> <span class="s">&#34;webhook.c&#34;</span><span class="p">,</span> <span class="mh">0xADu</span><span class="p">,</span> <span class="s">&#34;perform_hooks&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">v27</span> <span class="o">=</span> <span class="mi">10002</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">10002LL</span><span class="p">,</span> <span class="n">v30</span><span class="p">);</span>    <span class="c1">// CURLOPT_URL
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">v26</span> <span class="o">=</span> <span class="mi">10023</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">v26</span> <span class="o">=</span> <span class="mi">10023</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">curl_easy_setopt</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mi">10023LL</span><span class="p">,</span> <span class="n">headers</span><span class="p">);</span><span class="c1">// CURLOPT_HTTPHEADER
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">v21</span> <span class="o">=</span> <span class="mi">0LL</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">v21</span> <span class="o">=</span> <span class="mi">0LL</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">v25</span> <span class="o">=</span> <span class="nf">curl_easy_perform</span><span class="p">(</span><span class="n">v39</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">curl_slist_free_all</span><span class="p">(</span><span class="n">headers</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="n">v25</span> <span class="p">)</span>
@@ -1392,7 +1392,7 @@
 </span></span><span class="line"><span class="cl">        <span class="p">{</span>
 </span></span><span class="line"><span class="cl">          <span class="n">v24</span> <span class="o">=</span> <span class="mh">0x200002</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">          <span class="nf">curl_easy_getinfo</span><span class="p">(</span><span class="n">v39</span><span class="p">,</span> <span class="mh">0x200002LL</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">v19</span><span class="p">);</span><span class="c1">// CURLINFO_RESPONSE_CODE
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>          <span class="n">resp_headers</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v19</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">          <span class="n">resp_headers</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v19</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">      <span class="p">}</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">curl_easy_cleanup</span><span class="p">(</span><span class="n">v39</span><span class="p">);</span>
@@ -2977,7 +2977,7 @@
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

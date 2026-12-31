@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>Pragyan CTF 2022 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="Pragyan CTF 2022">
-  <meta name="twitter:description" content="Writeup for Pragyan CTF 2022 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="Pragyan CTF 2022">
+	<meta name="twitter:description" content="Writeup for Pragyan CTF 2022 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/pragyan-ctf-2022/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="Pragyan CTF 2022">
-  <meta property="og:description" content="Writeup for Pragyan CTF 2022 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-03-07T08:01:00+07:00">
-    <meta property="article:modified_time" content="2023-02-23T18:03:33+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="PragyanCTF">
-    <meta property="article:tag" content="Php">
-    <meta property="article:tag" content="Web">
-    <meta property="article:tag" content="Z3">
-    <meta property="article:tag" content="Crypto">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="Pragyan CTF 2022">
+	<meta property="og:description" content="Writeup for Pragyan CTF 2022 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-03-07T08:01:00+07:00">
+		<meta property="article:modified_time" content="2023-02-23T18:03:33+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="PragyanCTF">
+		<meta property="article:tag" content="Php">
+		<meta property="article:tag" content="Web">
+		<meta property="article:tag" content="Z3">
+		<meta property="article:tag" content="Crypto">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -572,7 +572,7 @@ I spend my Sunday doing Pragyan CTF 2022. I&rsquo;m very grateful that I got 17t
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="c1">// At main function
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="nf">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="s">&#34;This might help: %p</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="n">main</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl"><span class="nf">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="s">&#34;This might help: %p</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="n">main</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>Reading through the code, I notice that the binary leak us the main address, which mean the PIE mitigation isn&rsquo;t matter at all. We can calculate the address of available functions, plt, got, etc.</p>
@@ -2123,11 +2123,11 @@ Forged jwt: <code>eyJ0eXAiOiAiSldTIiwgImFsZyI6ICJub25lIn0.eyJ1c2VyIjogImFkbWluIn
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">//</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// Decompiled by Procyon v0.5.36</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">//</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// Decompiled by Procyon v0.5.36</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">//</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Oak</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Oak</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="o">[]</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">t_helper</span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -2188,7 +2188,7 @@ Forged jwt: <code>eyJ0eXAiOiAiSldTIiwgImFsZyI6ICJub25lIn0.eyJ1c2VyIjogImFkbWluIn
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Oak</span><span class="p">.</span><span class="na">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">long</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">28767L</span><span class="p">,</span><span class="w"> </span><span class="n">24418L</span><span class="p">,</span><span class="w"> </span><span class="n">25470L</span><span class="p">,</span><span class="w"> </span><span class="n">29771L</span><span class="p">,</span><span class="w"> </span><span class="n">26355L</span><span class="p">,</span><span class="w"> </span><span class="n">31349L</span><span class="p">,</span><span class="w"> </span><span class="n">13032L</span><span class="p">,</span><span class="w"> </span><span class="n">30456L</span><span class="p">,</span><span class="w"> </span><span class="n">14663L</span><span class="p">,</span><span class="w"> </span><span class="n">27592L</span><span class="p">,</span><span class="w"> </span><span class="n">8916L</span><span class="p">,</span><span class="w"> </span><span class="n">29409L</span><span class="p">,</span><span class="w"> </span><span class="n">7348L</span><span class="p">,</span><span class="w"> </span><span class="n">17474L</span><span class="p">,</span><span class="w"> </span><span class="n">5124L</span><span class="p">,</span><span class="w"> </span><span class="n">3345L</span><span class="p">,</span><span class="w"> </span><span class="n">49357L</span><span class="p">,</span><span class="w"> </span><span class="n">61058L</span><span class="p">,</span><span class="w"> </span><span class="n">65159L</span><span class="p">,</span><span class="w"> </span><span class="n">53773L</span><span class="p">,</span><span class="w"> </span><span class="n">67886L</span><span class="p">,</span><span class="w"> </span><span class="n">72426L</span><span class="p">,</span><span class="w"> </span><span class="n">103728L</span><span class="p">,</span><span class="w"> </span><span class="n">158125L</span><span class="p">,</span><span class="w"> </span><span class="n">179542L</span><span class="p">,</span><span class="w"> </span><span class="n">166504L</span><span class="p">,</span><span class="w"> </span><span class="n">212101L</span><span class="p">,</span><span class="w"> </span><span class="n">282674L</span><span class="p">,</span><span class="w"> </span><span class="n">320873L</span><span class="p">,</span><span class="w"> </span><span class="n">329272L</span><span class="p">,</span><span class="w"> </span><span class="n">400021L</span><span class="p">,</span><span class="w"> </span><span class="n">479881L</span><span class="p">,</span><span class="w"> </span><span class="n">535081L</span><span class="p">,</span><span class="w"> </span><span class="n">599886L</span><span class="p">,</span><span class="w"> </span><span class="n">662294L</span><span class="p">,</span><span class="w"> </span><span class="n">731441L</span><span class="p">,</span><span class="w"> </span><span class="n">831284L</span><span class="p">,</span><span class="w"> </span><span class="n">947032L</span><span class="p">,</span><span class="w"> </span><span class="n">1021482L</span><span class="w"> </span><span class="p">};</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>Basically, what it do is it will compare our converted flag value with <code>Oak.data ^ t(i*i)</code>. <code>t(i*i</code> value can be easily generated (Just rewrite the <code>t</code> function on python), so we know the value of <code>Oak.data ^ t(i*i)</code>. Now, let&rsquo;s move to the <code>conv</code> function.
@@ -2332,7 +2332,7 @@ Basically, what it do is only <code>flag[i] &lt;&lt; 8 + flag[i+1]</code>. And b
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

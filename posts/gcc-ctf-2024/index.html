@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>GCC CTF 2024 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="GCC CTF 2024">
-  <meta name="twitter:description" content="Writeup for GCC CTF 2024 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="GCC CTF 2024">
+	<meta name="twitter:description" content="Writeup for GCC CTF 2024 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/gcc-ctf-2024/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="GCC CTF 2024">
-  <meta property="og:description" content="Writeup for GCC CTF 2024 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-03-04T08:21:14+07:00">
-    <meta property="article:modified_time" content="2024-03-05T22:17:04+08:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="GCC CTF">
-    <meta property="article:tag" content="Heap">
-    <meta property="article:tag" content="Mmap">
-    <meta property="article:tag" content="Tls Dtor">
-    <meta property="article:tag" content="2024">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="GCC CTF 2024">
+	<meta property="og:description" content="Writeup for GCC CTF 2024 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-03-04T08:21:14+07:00">
+		<meta property="article:modified_time" content="2024-03-05T22:17:04+08:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="GCC CTF">
+		<meta property="article:tag" content="Heap">
+		<meta property="article:tag" content="Mmap">
+		<meta property="article:tag" content="Tls-Dtor">
+		<meta property="article:tag" content="2024">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -321,16 +321,16 @@
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="kr">__fastcall</span> <span class="n">__noreturn</span> <span class="nf">main</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">argv</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">**</span><span class="n">envp</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">v3</span><span class="p">;</span> <span class="c1">// [rsp+Ch] [rbp-24h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="n">has_a_bet</span><span class="p">;</span> <span class="c1">// [rsp+Dh] [rbp-23h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [rsp+Eh] [rbp-22h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="n">v6</span><span class="p">;</span> <span class="c1">// [rsp+Fh] [rbp-21h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">v7</span><span class="p">;</span> <span class="c1">// [rsp+10h] [rbp-20h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">v8</span><span class="p">;</span> <span class="c1">// [rsp+14h] [rbp-1Ch] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">j</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-18h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">k</span><span class="p">;</span> <span class="c1">// [rsp+1Ch] [rbp-14h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">void</span> <span class="o">*</span><span class="n">bet</span><span class="p">;</span> <span class="c1">// [rsp+20h] [rbp-10h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// [rsp+28h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">has_a_bet</span><span class="p">;</span> <span class="c1">// [rsp+Dh] [rbp-23h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [rsp+Eh] [rbp-22h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="n">v6</span><span class="p">;</span> <span class="c1">// [rsp+Fh] [rbp-21h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">v7</span><span class="p">;</span> <span class="c1">// [rsp+10h] [rbp-20h] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">v8</span><span class="p">;</span> <span class="c1">// [rsp+14h] [rbp-1Ch] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">j</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-18h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">k</span><span class="p">;</span> <span class="c1">// [rsp+1Ch] [rbp-14h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">void</span> <span class="o">*</span><span class="n">bet</span><span class="p">;</span> <span class="c1">// [rsp+20h] [rbp-10h]
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v12</span><span class="p">;</span> <span class="c1">// [rsp+28h] [rbp-8h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">v12</span> <span class="o">=</span> <span class="nf">__readfsqword</span><span class="p">(</span><span class="mh">0x28u</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">banner</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">envp</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="n">has_a_bet</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
@@ -527,7 +527,7 @@
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="kt">char</span> <span class="o">*</span><span class="n">mm</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="cp">#if HAVE_TUNABLES
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>      <span class="k">if</span> <span class="p">(</span><span class="n">mp_</span><span class="p">.</span><span class="n">hp_pagesize</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">nb</span> <span class="o">&gt;=</span> <span class="n">mp_</span><span class="p">.</span><span class="n">hp_pagesize</span><span class="p">)</span>
+</span></span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">mp_</span><span class="p">.</span><span class="n">hp_pagesize</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">nb</span> <span class="o">&gt;=</span> <span class="n">mp_</span><span class="p">.</span><span class="n">hp_pagesize</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">	<span class="p">{</span>
 </span></span><span class="line"><span class="cl">	  <span class="cm">/* There is no need to isse the THP madvise call if Huge Pages are
 </span></span></span><span class="line"><span class="cl"><span class="cm">	     used directly.  */</span>
@@ -536,7 +536,7 @@
 </span></span><span class="line"><span class="cl">	    <span class="k">return</span> <span class="n">mm</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">	<span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="cp">#endif
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>      <span class="n">mm</span> <span class="o">=</span> <span class="nf">sysmalloc_mmap</span> <span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">pagesize</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">av</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">      <span class="n">mm</span> <span class="o">=</span> <span class="nf">sysmalloc_mmap</span> <span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">pagesize</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">av</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">mm</span> <span class="o">!=</span> <span class="n">MAP_FAILED</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">mm</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">      <span class="n">tried_mmap</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
@@ -1093,7 +1093,7 @@
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/writeup/">Writeup</a>,&nbsp;<a href="/tags/gcc-ctf/">GCC CTF</a>,&nbsp;<a href="/tags/heap/">Heap</a>,&nbsp;<a href="/tags/mmap/">Mmap</a>,&nbsp;<a href="/tags/tls-dtor/">Tls Dtor</a>,&nbsp;<a href="/tags/2024/">2024</a></section>
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/writeup/">Writeup</a>,&nbsp;<a href="/tags/gcc-ctf/">GCC CTF</a>,&nbsp;<a href="/tags/heap/">Heap</a>,&nbsp;<a href="/tags/mmap/">Mmap</a>,&nbsp;<a href="/tags/tls-dtor/">Tls-Dtor</a>,&nbsp;<a href="/tags/2024/">2024</a></section>
         <section>
             
         </section>
@@ -1104,7 +1104,7 @@
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

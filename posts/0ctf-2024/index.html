@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>0CTF 2024 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="0CTF 2024">
-  <meta name="twitter:description" content="Writeup for 0CTF 2024">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="0CTF 2024">
+	<meta name="twitter:description" content="Writeup for 0CTF 2024">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/0ctf-2024/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="0CTF 2024">
-  <meta property="og:description" content="Writeup for 0CTF 2024">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-12-23T09:00:00+07:00">
-    <meta property="article:modified_time" content="2024-12-23T11:45:20+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="0CTF">
-    <meta property="article:tag" content="Blockchain">
-    <meta property="article:tag" content="Evm">
-    <meta property="article:tag" content="Rev">
-    <meta property="article:tag" content="Uniswap">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="0CTF 2024">
+	<meta property="og:description" content="Writeup for 0CTF 2024">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-12-23T09:00:00+07:00">
+		<meta property="article:modified_time" content="2024-12-23T11:45:20+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="0CTF">
+		<meta property="article:tag" content="Blockchain">
+		<meta property="article:tag" content="Evm">
+		<meta property="article:tag" content="Rev">
+		<meta property="article:tag" content="Uniswap">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -175,7 +175,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">interface</span> <span class="nc">IGasSaver</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">owner</span><span class="p">()</span> <span class="k">external</span> <span class="k">view</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">address</span><span class="p">);</span>
@@ -261,7 +261,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// Note: The function selector is not present in the original solidity code.
 </span></span></span><span class="line"><span class="cl"><span class="c1">// However, we display it for the sake of completeness.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nf">__function_selector__</span><span class="p">(</span><span class="kt">bytes4</span> <span class="n">function_selector</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">varg1</span><span class="p">)</span> <span class="k">public</span> <span class="k">payable</span> <span class="p">{</span> 
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="mh">0x8da5cb5b</span> <span class="o">==</span> <span class="n">function_selector</span> <span class="o">&gt;&gt;</span> <span class="mi">224</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">owner</span><span class="p">();</span>
@@ -1287,7 +1287,7 @@ This means the code will enter the branch that verifies if the computed address 
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/token/ERC20/ERC20.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -1404,7 +1404,7 @@ This means the code will enter the branch that verifies if the computed address 
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;src/Token.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@uniswap/v3-core/contracts/interfaces/IUniswapV3Factory.sol&#34;</span><span class="p">;</span>
@@ -1423,21 +1423,21 @@ This means the code will enter the branch that verifies if the computed address 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">init</span><span class="p">()</span> <span class="k">external</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// Deploy tokens
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">address</span> <span class="n">tokenA</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="k">new</span> <span class="n">Token</span><span class="p">(</span><span class="n">gasSaver</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">address</span> <span class="n">tokenA</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="k">new</span> <span class="n">Token</span><span class="p">(</span><span class="n">gasSaver</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">        <span class="kt">address</span> <span class="n">tokenB</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="k">new</span> <span class="n">Token</span><span class="p">(</span><span class="n">gasSaver</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Sort tokens
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="p">(</span><span class="kt">address</span> <span class="n">token0_</span><span class="p">,</span> <span class="kt">address</span> <span class="n">token1_</span><span class="p">)</span> <span class="o">=</span> <span class="n">tokenA</span> <span class="o">&lt;</span> <span class="n">tokenB</span> <span class="o">?</span> <span class="p">(</span><span class="n">tokenA</span><span class="p">,</span> <span class="n">tokenB</span><span class="p">)</span> <span class="o">:</span> <span class="p">(</span><span class="n">tokenB</span><span class="p">,</span> <span class="n">tokenA</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="kt">address</span> <span class="n">token0_</span><span class="p">,</span> <span class="kt">address</span> <span class="n">token1_</span><span class="p">)</span> <span class="o">=</span> <span class="n">tokenA</span> <span class="o">&lt;</span> <span class="n">tokenB</span> <span class="o">?</span> <span class="p">(</span><span class="n">tokenA</span><span class="p">,</span> <span class="n">tokenB</span><span class="p">)</span> <span class="o">:</span> <span class="p">(</span><span class="n">tokenB</span><span class="p">,</span> <span class="n">tokenA</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">token0</span> <span class="o">=</span> <span class="n">Token</span><span class="p">(</span><span class="n">token0_</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">token1</span> <span class="o">=</span> <span class="n">Token</span><span class="p">(</span><span class="n">token1_</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Mint to this address for initial liquidity
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">token0</span><span class="p">.</span><span class="n">mint</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">),</span> <span class="mi">2</span><span class="o">**</span><span class="mi">255</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">token0</span><span class="p">.</span><span class="n">mint</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">),</span> <span class="mi">2</span><span class="o">**</span><span class="mi">255</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">token1</span><span class="p">.</span><span class="n">mint</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">),</span> <span class="mi">2</span><span class="o">**</span><span class="mi">255</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Create Uniswap V3 pool
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">IUniswapV3Factory</span> <span class="n">factory</span> <span class="o">=</span> <span class="n">IUniswapV3Factory</span><span class="p">(</span><span class="mh">0x1F98431c8aD98523631AE4a59f267346ea31F984</span><span class="p">);</span> <span class="c1">// Uniswap V3 factory address
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">pool</span> <span class="o">=</span> <span class="n">IUniswapV3Pool</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">createPool</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">token0</span><span class="p">),</span> <span class="kt">address</span><span class="p">(</span><span class="n">token1</span><span class="p">),</span> <span class="mi">500</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">IUniswapV3Factory</span> <span class="n">factory</span> <span class="o">=</span> <span class="n">IUniswapV3Factory</span><span class="p">(</span><span class="mh">0x1F98431c8aD98523631AE4a59f267346ea31F984</span><span class="p">);</span> <span class="c1">// Uniswap V3 factory address
+</span></span></span><span class="line"><span class="cl">        <span class="n">pool</span> <span class="o">=</span> <span class="n">IUniswapV3Pool</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">createPool</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">token0</span><span class="p">),</span> <span class="kt">address</span><span class="p">(</span><span class="n">token1</span><span class="p">),</span> <span class="mi">500</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="cm">/*
 </span></span></span><span class="line"><span class="cl"><span class="cm">        The goal here is to provide liquidity such that when the pool do a swap callback,
@@ -1446,17 +1446,17 @@ This means the code will enter the branch that verifies if the computed address 
 </span></span></span><span class="line"><span class="cl"><span class="cm">        */</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Initialize it to Tick 800_000 (I just choose random value)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">pool</span><span class="p">.</span><span class="n">initialize</span><span class="p">(</span><span class="mi">18611883644907511909590774894315720731532604461</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">pool</span><span class="p">.</span><span class="n">initialize</span><span class="p">(</span><span class="mi">18611883644907511909590774894315720731532604461</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Mint in range of Tick -800_000 and 800_100 (I just choose random value with huge range)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// Notes that -800_000 is just a random value that I choose
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">//
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// Provide max allowed liquidity
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">uint128</span> <span class="n">maxLiquidityPerTick</span> <span class="o">=</span> <span class="mi">1917580707794349315672650982405402</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// Notes that -800_000 is just a random value that I choose
+</span></span></span><span class="line"><span class="cl">        <span class="c1">//
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// Provide max allowed liquidity
+</span></span></span><span class="line"><span class="cl">        <span class="kt">uint128</span> <span class="n">maxLiquidityPerTick</span> <span class="o">=</span> <span class="mi">1917580707794349315672650982405402</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pool</span><span class="p">.</span><span class="n">mint</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">),</span> <span class="o">-</span><span class="mi">800</span><span class="n">_000</span><span class="p">,</span> <span class="mi">800</span><span class="n">_100</span><span class="p">,</span> <span class="n">maxLiquidityPerTick</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="s">&#34;&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Toggle token0 spoof balance for swap purposes
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">token0</span><span class="p">.</span><span class="n">toggleSpoofBalance</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">token0</span><span class="p">.</span><span class="n">toggleSpoofBalance</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">uniswapV3MintCallback</span><span class="p">(</span>
@@ -1543,7 +1543,7 @@ This means the code will enter the branch that verifies if the computed address 
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>HITCON CTF 2022 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="HITCON CTF 2022">
-  <meta name="twitter:description" content="Writeup for HITCON CTF 2022 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="HITCON CTF 2022">
+	<meta name="twitter:description" content="Writeup for HITCON CTF 2022 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/hitcon-ctf-2022/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="HITCON CTF 2022">
-  <meta property="og:description" content="Writeup for HITCON CTF 2022 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-11-27T21:06:10+07:00">
-    <meta property="article:modified_time" content="2023-02-23T18:03:33+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="HITCON">
-    <meta property="article:tag" content="Pwn">
-    <meta property="article:tag" content="Chrome">
-    <meta property="article:tag" content="V8">
-    <meta property="article:tag" content="JIT">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="HITCON CTF 2022">
+	<meta property="og:description" content="Writeup for HITCON CTF 2022 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-11-27T21:06:10+07:00">
+		<meta property="article:modified_time" content="2023-02-23T18:03:33+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="HITCON">
+		<meta property="article:tag" content="Pwn">
+		<meta property="article:tag" content="Chrome">
+		<meta property="article:tag" content="V8">
+		<meta property="article:tag" content="JIT">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -301,10 +301,10 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-diff" data-lang="diff"><span class="line"><span class="cl"><span class="gh">diff --git a/src/builtins/builtins-array.cc b/src/builtins/builtins-array.cc
 </span></span></span><span class="line"><span class="cl"><span class="gh">index 6e0cd408e7..aafdfb8544 100644
-</span></span></span><span class="line"><span class="cl"><span class="gh"></span><span class="gd">--- a/src/builtins/builtins-array.cc
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+++ b/src/builtins/builtins-array.cc
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span><span class="gu">@@ -395,6 +395,12 @@ BUILTIN(ArrayPush) {
-</span></span></span><span class="line"><span class="cl"><span class="gu"></span>   return *isolate-&gt;factory()-&gt;NewNumberFromUint((new_length));
+</span></span></span><span class="line"><span class="cl"><span class="gd">--- a/src/builtins/builtins-array.cc
+</span></span></span><span class="line"><span class="cl"><span class="gi">+++ b/src/builtins/builtins-array.cc
+</span></span></span><span class="line"><span class="cl"><span class="gu">@@ -395,6 +395,12 @@ BUILTIN(ArrayPush) {
+</span></span></span><span class="line"><span class="cl">   return *isolate-&gt;factory()-&gt;NewNumberFromUint((new_length));
 </span></span><span class="line"><span class="cl"> }
 </span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl"><span class="gi">+BUILTIN(ArrayHole){
@@ -313,57 +313,57 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </span></span></span><span class="line"><span class="cl"><span class="gi">+    return ReadOnlyRoots(isolate).the_hole_value();
 </span></span></span><span class="line"><span class="cl"><span class="gi">+}
 </span></span></span><span class="line"><span class="cl"><span class="gi">+
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span> namespace {
+</span></span></span><span class="line"><span class="cl"> namespace {
 </span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl"> V8_WARN_UNUSED_RESULT Object GenericArrayPop(Isolate* isolate,
 </span></span><span class="line"><span class="cl"><span class="gh">diff --git a/src/builtins/builtins-collections-gen.cc b/src/builtins/builtins-collections-gen.cc
 </span></span></span><span class="line"><span class="cl"><span class="gh">index 78b0229011..55aaaa03df 100644
-</span></span></span><span class="line"><span class="cl"><span class="gh"></span><span class="gd">--- a/src/builtins/builtins-collections-gen.cc
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+++ b/src/builtins/builtins-collections-gen.cc
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span><span class="gu">@@ -1763,7 +1763,7 @@ TF_BUILTIN(MapPrototypeDelete, CollectionsBuiltinsAssembler) {
-</span></span></span><span class="line"><span class="cl"><span class="gu"></span>                          &#34;Map.prototype.delete&#34;);
+</span></span></span><span class="line"><span class="cl"><span class="gd">--- a/src/builtins/builtins-collections-gen.cc
+</span></span></span><span class="line"><span class="cl"><span class="gi">+++ b/src/builtins/builtins-collections-gen.cc
+</span></span></span><span class="line"><span class="cl"><span class="gu">@@ -1763,7 +1763,7 @@ TF_BUILTIN(MapPrototypeDelete, CollectionsBuiltinsAssembler) {
+</span></span></span><span class="line"><span class="cl">                          &#34;Map.prototype.delete&#34;);
 </span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl">   // This check breaks a known exploitation technique. See crbug.com/1263462
 </span></span><span class="line"><span class="cl"><span class="gd">-  CSA_CHECK(this, TaggedNotEqual(key, TheHoleConstant()));
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+  //CSA_CHECK(this, TaggedNotEqual(key, TheHoleConstant()));
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span> 
+</span></span></span><span class="line"><span class="cl"><span class="gi">+  //CSA_CHECK(this, TaggedNotEqual(key, TheHoleConstant()));
+</span></span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl">   const TNode&lt;OrderedHashMap&gt; table =
 </span></span><span class="line"><span class="cl">       LoadObjectField&lt;OrderedHashMap&gt;(CAST(receiver), JSMap::kTableOffset);
 </span></span><span class="line"><span class="cl"><span class="gh">diff --git a/src/builtins/builtins-definitions.h b/src/builtins/builtins-definitions.h
 </span></span></span><span class="line"><span class="cl"><span class="gh">index 0e98586f7f..28a46f2856 100644
-</span></span></span><span class="line"><span class="cl"><span class="gh"></span><span class="gd">--- a/src/builtins/builtins-definitions.h
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+++ b/src/builtins/builtins-definitions.h
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span><span class="gu">@@ -413,6 +413,7 @@ namespace internal {
-</span></span></span><span class="line"><span class="cl"><span class="gu"></span>   TFJ(ArrayPrototypeFlat, kDontAdaptArgumentsSentinel)                         \
+</span></span></span><span class="line"><span class="cl"><span class="gd">--- a/src/builtins/builtins-definitions.h
+</span></span></span><span class="line"><span class="cl"><span class="gi">+++ b/src/builtins/builtins-definitions.h
+</span></span></span><span class="line"><span class="cl"><span class="gu">@@ -413,6 +413,7 @@ namespace internal {
+</span></span></span><span class="line"><span class="cl">   TFJ(ArrayPrototypeFlat, kDontAdaptArgumentsSentinel)                         \
 </span></span><span class="line"><span class="cl">   /* https://tc39.github.io/proposal-flatMap/#sec-Array.prototype.flatMap */   \
 </span></span><span class="line"><span class="cl">   TFJ(ArrayPrototypeFlatMap, kDontAdaptArgumentsSentinel)                      \
 </span></span><span class="line"><span class="cl"><span class="gi">+  CPP(ArrayHole)                                                               \
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span>                                                                                \
+</span></span></span><span class="line"><span class="cl">                                                                                \
 </span></span><span class="line"><span class="cl">   /* ArrayBuffer */                                                            \
 </span></span><span class="line"><span class="cl">   /* ES #sec-arraybuffer-constructor */                                        \
 </span></span><span class="line"><span class="cl"><span class="gh">diff --git a/src/compiler/typer.cc b/src/compiler/typer.cc
 </span></span></span><span class="line"><span class="cl"><span class="gh">index 79bdfbddcf..c42ad4c789 100644
-</span></span></span><span class="line"><span class="cl"><span class="gh"></span><span class="gd">--- a/src/compiler/typer.cc
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+++ b/src/compiler/typer.cc
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span><span class="gu">@@ -1722,6 +1722,8 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
-</span></span></span><span class="line"><span class="cl"><span class="gu"></span>       return Type::Receiver();
+</span></span></span><span class="line"><span class="cl"><span class="gd">--- a/src/compiler/typer.cc
+</span></span></span><span class="line"><span class="cl"><span class="gi">+++ b/src/compiler/typer.cc
+</span></span></span><span class="line"><span class="cl"><span class="gu">@@ -1722,6 +1722,8 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
+</span></span></span><span class="line"><span class="cl">       return Type::Receiver();
 </span></span><span class="line"><span class="cl">     case Builtin::kArrayUnshift:
 </span></span><span class="line"><span class="cl">       return t-&gt;cache_-&gt;kPositiveSafeInteger;
 </span></span><span class="line"><span class="cl"><span class="gi">+    case Builtin::kArrayHole:
 </span></span></span><span class="line"><span class="cl"><span class="gi">+      return Type::Oddball();
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span> 
+</span></span></span><span class="line"><span class="cl"> 
 </span></span><span class="line"><span class="cl">     // ArrayBuffer functions.
 </span></span><span class="line"><span class="cl">     case Builtin::kArrayBufferIsView:
 </span></span><span class="line"><span class="cl"><span class="gh">diff --git a/src/init/bootstrapper.cc b/src/init/bootstrapper.cc
 </span></span></span><span class="line"><span class="cl"><span class="gh">index 9040e95202..a77333287a 100644
-</span></span></span><span class="line"><span class="cl"><span class="gh"></span><span class="gd">--- a/src/init/bootstrapper.cc
-</span></span></span><span class="line"><span class="cl"><span class="gd"></span><span class="gi">+++ b/src/init/bootstrapper.cc
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span><span class="gu">@@ -1800,6 +1800,7 @@ void Genesis::InitializeGlobal(Handle&lt;JSGlobalObject&gt; global_object,
-</span></span></span><span class="line"><span class="cl"><span class="gu"></span>                           Builtin::kArrayPrototypeFindIndex, 1, false);
+</span></span></span><span class="line"><span class="cl"><span class="gd">--- a/src/init/bootstrapper.cc
+</span></span></span><span class="line"><span class="cl"><span class="gi">+++ b/src/init/bootstrapper.cc
+</span></span></span><span class="line"><span class="cl"><span class="gu">@@ -1800,6 +1800,7 @@ void Genesis::InitializeGlobal(Handle&lt;JSGlobalObject&gt; global_object,
+</span></span></span><span class="line"><span class="cl">                           Builtin::kArrayPrototypeFindIndex, 1, false);
 </span></span><span class="line"><span class="cl">     SimpleInstallFunction(isolate_, proto, &#34;lastIndexOf&#34;,
 </span></span><span class="line"><span class="cl">                           Builtin::kArrayPrototypeLastIndexOf, 1, false);
 </span></span><span class="line"><span class="cl"><span class="gi">+    SimpleInstallFunction(isolate_, proto, &#34;hole&#34;, Builtin::kArrayHole, 0, false);
-</span></span></span><span class="line"><span class="cl"><span class="gi"></span>     SimpleInstallFunction(isolate_, proto, &#34;pop&#34;, Builtin::kArrayPrototypePop,
+</span></span></span><span class="line"><span class="cl">     SimpleInstallFunction(isolate_, proto, &#34;pop&#34;, Builtin::kArrayPrototypePop,
 </span></span><span class="line"><span class="cl">                           0, false);
 </span></span><span class="line"><span class="cl">     SimpleInstallFunction(isolate_, proto, &#34;push&#34;, Builtin::kArrayPrototypePush,
 </span></span></code></pre></td></tr></table>
@@ -399,7 +399,7 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </span></span><span class="line"><span class="cl"><span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">hole</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="c1">// Due to special handling of hole values, this ends up setting the size of the map to -1
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="nx">map</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="nx">hole</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl"><span class="nx">map</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="nx">hole</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">map</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="nx">hole</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">map</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
@@ -1045,7 +1045,7 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="p">...</span> <span class="c1">// Helpers is put at the top of these LOCs
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
+</span></span></span><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">hole</span><span class="p">(),</span> <span class="mi">1</span><span class="p">);</span>
@@ -1104,7 +1104,7 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="p">...</span> <span class="c1">// Helpers is put at the top of these LOCs
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
+</span></span></span><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">hole</span><span class="p">(),</span> <span class="mi">1</span><span class="p">);</span>
@@ -1160,7 +1160,7 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="p">...</span> <span class="c1">// Helpers is put at the top of these LOCs
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
+</span></span></span><span class="line"><span class="cl"><span class="kd">var</span> <span class="nx">c</span> <span class="o">=</span> <span class="p">[];</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="nx">m</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">hole</span><span class="p">(),</span> <span class="mi">1</span><span class="p">);</span>
@@ -1543,7 +1543,7 @@ During the weekends, I spent my time working on the HITCON CTF challenge called 
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

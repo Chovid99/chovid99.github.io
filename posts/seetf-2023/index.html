@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>SEETF 2023 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="SEETF 2023">
-  <meta name="twitter:description" content="Writeup for Smart Contract challenges in SEETF 2023 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="SEETF 2023">
+	<meta name="twitter:description" content="Writeup for Smart Contract challenges in SEETF 2023 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/seetf-2023/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="SEETF 2023">
-  <meta property="og:description" content="Writeup for Smart Contract challenges in SEETF 2023 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2023-06-12T09:00:01+07:00">
-    <meta property="article:modified_time" content="2023-06-12T10:57:58+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="SEETF">
-    <meta property="article:tag" content="Smart-Contract">
-    <meta property="article:tag" content="Reentrancy">
-    <meta property="article:tag" content="Diamond">
-    <meta property="article:tag" content="Facet">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="SEETF 2023">
+	<meta property="og:description" content="Writeup for Smart Contract challenges in SEETF 2023 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-06-12T09:00:01+07:00">
+		<meta property="article:modified_time" content="2023-06-12T10:57:58+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="SEETF">
+		<meta property="article:tag" content="Smart-Contract">
+		<meta property="article:tag" content="Reentrancy">
+		<meta property="article:tag" content="Diamond">
+		<meta property="article:tag" content="Facet">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -190,12 +190,12 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: Unlicense
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">library</span> <span class="n">MerkleProof</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// Verify a Merkle proof proving the existence of a leaf in a Merkle tree. Assumes that each pair of leaves and each pair of pre-images in the proof are sorted.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">function</span> <span class="nf">verify</span><span class="p">(</span><span class="kt">bytes32</span><span class="p">[]</span> <span class="n">calldata</span> <span class="n">proof</span><span class="p">,</span> <span class="kt">bytes32</span> <span class="n">root</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">index</span><span class="p">)</span> <span class="k">internal</span> <span class="k">pure</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bool</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">verify</span><span class="p">(</span><span class="kt">bytes32</span><span class="p">[]</span> <span class="n">calldata</span> <span class="n">proof</span><span class="p">,</span> <span class="kt">bytes32</span> <span class="n">root</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">index</span><span class="p">)</span> <span class="k">internal</span> <span class="k">pure</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bool</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="kt">bytes32</span> <span class="n">computedHash</span> <span class="o">=</span> <span class="kt">bytes32</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">index</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">root</span> <span class="o">!=</span> <span class="kt">bytes32</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s">&#34;MerkleProof: Root hash cannot be zero&#34;</span><span class="p">);</span>
@@ -206,15 +206,15 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">computedHash</span> <span class="o">&lt;</span> <span class="n">proofElement</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="c1">// Hash(current computed hash + current element of the proof)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">computedHash</span><span class="p">,</span> <span class="n">proofElement</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">computedHash</span><span class="p">,</span> <span class="n">proofElement</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="c1">// Hash(current element of the proof + current computed hash)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">proofElement</span><span class="p">,</span> <span class="n">computedHash</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">proofElement</span><span class="p">,</span> <span class="n">computedHash</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Check if the computed hash (root) is equal to the provided root
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">return</span> <span class="n">computedHash</span> <span class="o">==</span> <span class="n">root</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">computedHash</span> <span class="o">==</span> <span class="n">root</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
@@ -257,7 +257,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./MerkleProof.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/token/ERC721/ERC721.sol&#34;</span><span class="p">;</span>
@@ -312,7 +312,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./SEEPass.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -360,7 +360,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl">    <span class="c1">// Verify a Merkle proof proving the existence of a leaf in a Merkle tree. Assumes that each pair of leaves and each pair of pre-images in the proof are sorted.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">function</span> <span class="nf">verify</span><span class="p">(</span><span class="kt">bytes32</span><span class="p">[]</span> <span class="n">calldata</span> <span class="n">proof</span><span class="p">,</span> <span class="kt">bytes32</span> <span class="n">root</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">index</span><span class="p">)</span> <span class="k">internal</span> <span class="k">pure</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bool</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">verify</span><span class="p">(</span><span class="kt">bytes32</span><span class="p">[]</span> <span class="n">calldata</span> <span class="n">proof</span><span class="p">,</span> <span class="kt">bytes32</span> <span class="n">root</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">index</span><span class="p">)</span> <span class="k">internal</span> <span class="k">pure</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bool</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="kt">bytes32</span> <span class="n">computedHash</span> <span class="o">=</span> <span class="kt">bytes32</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">index</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">root</span> <span class="o">!=</span> <span class="kt">bytes32</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s">&#34;MerkleProof: Root hash cannot be zero&#34;</span><span class="p">);</span>
@@ -371,15 +371,15 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">computedHash</span> <span class="o">&lt;</span> <span class="n">proofElement</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="c1">// Hash(current computed hash + current element of the proof)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">computedHash</span><span class="p">,</span> <span class="n">proofElement</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">computedHash</span><span class="p">,</span> <span class="n">proofElement</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">                <span class="c1">// Hash(current element of the proof + current computed hash)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">proofElement</span><span class="p">,</span> <span class="n">computedHash</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">                <span class="n">computedHash</span> <span class="o">=</span> <span class="nb">keccak256</span><span class="p">(</span><span class="nb">abi</span><span class="p">.</span><span class="nb">encodePacked</span><span class="p">(</span><span class="n">proofElement</span><span class="p">,</span> <span class="n">computedHash</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Check if the computed hash (root) is equal to the provided root
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">return</span> <span class="n">computedHash</span> <span class="o">==</span> <span class="n">root</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">computedHash</span> <span class="o">==</span> <span class="n">root</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
@@ -848,7 +848,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">&gt;=</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">&gt;=</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">contract</span> <span class="nc">Pigeon</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">private</span> <span class="n">owner</span><span class="p">;</span>
@@ -1043,7 +1043,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">&gt;=</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">&gt;=</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./Pigeon.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -1054,7 +1054,7 @@
 </span></span><span class="line"><span class="cl">        <span class="n">pigeon</span> <span class="o">=</span> <span class="k">new</span> <span class="n">Pigeon</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Junior Pigeons
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">pigeon</span><span class="p">.</span><span class="n">assignPigeon</span><span class="p">(</span><span class="s">&#34;Numbuh&#34;</span><span class="p">,</span> <span class="s">&#34;6&#34;</span><span class="p">,</span> <span class="kt">address</span><span class="p">(</span><span class="mh">0x006</span><span class="p">),</span> <span class="mi">0</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">pigeon</span><span class="p">.</span><span class="n">assignPigeon</span><span class="p">(</span><span class="s">&#34;Numbuh&#34;</span><span class="p">,</span> <span class="s">&#34;6&#34;</span><span class="p">,</span> <span class="kt">address</span><span class="p">(</span><span class="mh">0x006</span><span class="p">),</span> <span class="mi">0</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pigeon</span><span class="p">.</span><span class="n">assignPigeon</span><span class="p">{</span><span class="nb">value</span><span class="o">:</span> <span class="mi">5</span><span class="n">e18</span><span class="p">}(</span><span class="s">&#34;Numbuh&#34;</span><span class="p">,</span> <span class="s">&#34;5&#34;</span><span class="p">,</span> <span class="kt">address</span><span class="p">(</span><span class="mh">0x005</span><span class="p">),</span> <span class="mi">0</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="n">pigeon</span><span class="p">.</span><span class="n">assignPigeon</span><span class="p">(</span><span class="s">&#34;Numbuh&#34;</span><span class="p">,</span> <span class="s">&#34;4&#34;</span><span class="p">,</span> <span class="kt">address</span><span class="p">(</span><span class="mh">0x004</span><span class="p">),</span> <span class="mi">1</span><span class="p">);</span>
@@ -1943,7 +1943,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/access/Ownable.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/utils/Address.sol&#34;</span><span class="p">;</span>
@@ -1972,20 +1972,20 @@
 </span></span><span class="line"><span class="cl">        <span class="n">_mint</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">value</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">emit</span> <span class="n">Deposit</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">value</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// return msg.value;
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">withdraw</span><span class="p">(</span><span class="kt">address</span> <span class="n">_userAddress</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">_wad</span><span class="p">)</span> <span class="k">public</span> <span class="n">onlyOwner</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">payable</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">).</span><span class="n">sendValue</span><span class="p">(</span><span class="n">_wad</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">_burn</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// require(success, &#34;SEETH: withdraw failed&#34;);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">withdrawAll</span><span class="p">(</span><span class="kt">address</span> <span class="n">_userAddress</span><span class="p">)</span> <span class="k">public</span> <span class="n">onlyOwner</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">payable</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">).</span><span class="n">sendValue</span><span class="p">(</span><span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">_burnAll</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// require(success, &#34;SEETH: withdraw failed&#34;);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">totalSupply</span><span class="p">()</span> <span class="k">public</span> <span class="k">view</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">uint256</span><span class="p">)</span> <span class="p">{</span>
@@ -2025,22 +2025,22 @@
 </span></span><span class="line"><span class="cl">        <span class="kt">uint256</span> <span class="n">userBalanceBefore</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">).</span><span class="nb">balance</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// @dev Send Ether to borrower (Borrower must implement receive() function)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// (bool success, bytes memory returndata) = target.call{value: value}(data);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">Address</span><span class="p">.</span><span class="n">functionCallWithValue</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">data</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// (bool success, bytes memory returndata) = target.call{value: value}(data);
+</span></span></span><span class="line"><span class="cl">        <span class="n">Address</span><span class="p">.</span><span class="n">functionCallWithValue</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">data</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="kt">uint256</span> <span class="n">userBalanceAfter</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">).</span><span class="nb">balance</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;=</span> <span class="n">userBalanceBefore</span><span class="p">,</span> <span class="s">&#34;PETH: You did not return my Ether!&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// @dev if user gave me more Ether, refund it
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">if</span> <span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;</span> <span class="n">userBalanceBefore</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;</span> <span class="n">userBalanceBefore</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="kt">uint256</span> <span class="n">refund</span> <span class="o">=</span> <span class="n">userBalanceAfter</span> <span class="o">-</span> <span class="n">userBalanceBefore</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">            <span class="k">payable</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">).</span><span class="n">sendValue</span><span class="p">(</span><span class="n">refund</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// ========== INTERNAL FUNCTION ==========
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">_mint</span><span class="p">(</span><span class="kt">address</span> <span class="n">dst</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">wad</span><span class="p">)</span> <span class="k">internal</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">balanceOf</span><span class="p">[</span><span class="n">dst</span><span class="p">]</span> <span class="o">+=</span> <span class="n">wad</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -2103,7 +2103,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/security/ReentrancyGuard.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;@openzeppelin/contracts/utils/Address.sol&#34;</span><span class="p">;</span>
@@ -2112,12 +2112,12 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// Deposit Ether to PigeonBank to get PETH
 </span></span></span><span class="line"><span class="cl"><span class="c1">// @TODO: Implement interest rate feature so that users can get interest by depositing Ether
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kd">contract</span> <span class="nc">PigeonBank</span> <span class="k">is</span> <span class="n">ReentrancyGuard</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="kd">contract</span> <span class="nc">PigeonBank</span> <span class="k">is</span> <span class="n">ReentrancyGuard</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kn">using</span> <span class="n">Address</span> <span class="k">for</span> <span class="kt">address</span> <span class="k">payable</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="kn">using</span> <span class="n">Address</span> <span class="k">for</span> <span class="kt">address</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="n">PETH</span> <span class="k">public</span> <span class="k">immutable</span> <span class="n">peth</span><span class="p">;</span> <span class="c1">// @dev - Created by the SEE team. Pigeon Bank is created to allow citizens to deposit Ether and get SEETH and earn interest to survive the economic crisis.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">address</span> <span class="k">private</span> <span class="n">_owner</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">private</span> <span class="n">_owner</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">constructor</span><span class="p">()</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">peth</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PETH</span><span class="p">();</span>
@@ -2178,7 +2178,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./PETH.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./PigeonBank.sol&#34;</span><span class="p">;</span>
@@ -2188,13 +2188,13 @@
 </span></span><span class="line"><span class="cl">    <span class="n">PigeonBank</span> <span class="k">public</span> <span class="k">immutable</span> <span class="n">pigeonBank</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// @dev - The SEE Team provided 2500 ETH to PigeonBank to provide liquidity so that the bank stays solvent.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">constructor</span><span class="p">()</span> <span class="k">payable</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">constructor</span><span class="p">()</span> <span class="k">payable</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="nb">msg</span><span class="p">.</span><span class="nb">value</span> <span class="o">==</span> <span class="mi">2500</span> <span class="kc">ether</span><span class="p">,</span> <span class="s">&#34;Setup: msg.value must be 2500 ether&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pigeonBank</span> <span class="o">=</span> <span class="k">new</span> <span class="n">PigeonBank</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">        <span class="n">peth</span> <span class="o">=</span> <span class="n">pigeonBank</span><span class="p">.</span><span class="n">peth</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// @dev - Deposit 2500 ETH to PigeonBank
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">pigeonBank</span><span class="p">.</span><span class="n">deposit</span><span class="p">{</span><span class="nb">value</span><span class="o">:</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">value</span><span class="p">}();</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">pigeonBank</span><span class="p">.</span><span class="n">deposit</span><span class="p">{</span><span class="nb">value</span><span class="o">:</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">value</span><span class="p">}();</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">assert</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">pigeonBank</span><span class="p">).</span><span class="nb">balance</span> <span class="o">==</span> <span class="mi">0</span> <span class="kc">ether</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">assert</span><span class="p">(</span><span class="n">peth</span><span class="p">.</span><span class="n">balanceOf</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">))</span> <span class="o">==</span> <span class="mi">2500</span> <span class="kc">ether</span><span class="p">);</span>
@@ -2240,15 +2240,15 @@
 </span></span><span class="line"><span class="cl">        <span class="kt">uint256</span> <span class="n">userBalanceBefore</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">).</span><span class="nb">balance</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// @dev Send Ether to borrower (Borrower must implement receive() function)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// (bool success, bytes memory returndata) = target.call{value: value}(data);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">Address</span><span class="p">.</span><span class="n">functionCallWithValue</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">data</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// (bool success, bytes memory returndata) = target.call{value: value}(data);
+</span></span></span><span class="line"><span class="cl">        <span class="n">Address</span><span class="p">.</span><span class="n">functionCallWithValue</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="nb">data</span><span class="p">,</span> <span class="n">_wad</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="kt">uint256</span> <span class="n">userBalanceAfter</span> <span class="o">=</span> <span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">).</span><span class="nb">balance</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;=</span> <span class="n">userBalanceBefore</span><span class="p">,</span> <span class="s">&#34;PETH: You did not return my Ether!&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// @dev if user gave me more Ether, refund it
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">if</span> <span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;</span> <span class="n">userBalanceBefore</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">userBalanceAfter</span> <span class="o">&gt;</span> <span class="n">userBalanceBefore</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="kt">uint256</span> <span class="n">refund</span> <span class="o">=</span> <span class="n">userBalanceAfter</span> <span class="o">-</span> <span class="n">userBalanceBefore</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">            <span class="k">payable</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">).</span><span class="n">sendValue</span><span class="p">(</span><span class="n">refund</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
@@ -2293,7 +2293,7 @@
 </span></span><span class="line"><span class="cl">        <span class="k">payable</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">).</span><span class="n">sendValue</span><span class="p">(</span><span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">_burnAll</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// require(success, &#34;SEETH: withdraw failed&#34;);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">emit</span> <span class="n">Withdrawal</span><span class="p">(</span><span class="n">_userAddress</span><span class="p">,</span> <span class="n">balanceOf</span><span class="p">[</span><span class="n">_userAddress</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">_burnAll</span><span class="p">(</span><span class="kt">address</span> <span class="n">_userAddress</span><span class="p">)</span> <span class="k">internal</span> <span class="p">{</span>
@@ -2367,7 +2367,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./PETH.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./PigeonBank.sol&#34;</span><span class="p">;</span>
@@ -2847,7 +2847,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IDiamondCut</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./interfaces/IDiamondCut.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IDiamondLoupe</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./interfaces/IDiamondLoupe.sol&#34;</span><span class="p">;</span>
@@ -2891,7 +2891,7 @@
 </span></span><span class="line"><span class="cl">        <span class="n">IDiamondCut</span><span class="p">.</span><span class="n">FacetCut</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">diamondCut</span> <span class="o">=</span> <span class="k">new</span> <span class="n">IDiamondCut</span><span class="p">.</span><span class="n">FacetCut</span><span class="p">[](</span><span class="mi">5</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup DiamondLoupeFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">diamondLoupeSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">5</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">diamondLoupeSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">5</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">diamondLoupeSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;cdffacc6&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">diamondLoupeSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;52ef6b2c&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">diamondLoupeSelectors</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;adfca15e&#34;</span><span class="p">);</span>
@@ -2905,7 +2905,7 @@
 </span></span><span class="line"><span class="cl">        <span class="p">});</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup OwnershipFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ownershipFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">2</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ownershipFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">2</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ownershipFacetSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;8da5cb5b&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ownershipFacetSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;f2fde38b&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
@@ -2916,7 +2916,7 @@
 </span></span><span class="line"><span class="cl">        <span class="p">});</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup FTCFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ftcFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">15</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ftcFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">15</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ftcFacetSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;dd62ed3e&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ftcFacetSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;095ea7b3&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ftcFacetSelectors</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;70a08231&#34;</span><span class="p">);</span>
@@ -2940,7 +2940,7 @@
 </span></span><span class="line"><span class="cl">        <span class="p">});</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup DAOFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">daoFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">4</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">daoFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">4</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">daoFacetSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;aad6756f&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">daoFacetSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;0d61b519&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">daoFacetSelectors</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;ece40cc1&#34;</span><span class="p">);</span>
@@ -2953,7 +2953,7 @@
 </span></span><span class="line"><span class="cl">        <span class="p">});</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup PigeonVaultFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">pigeonVaultFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">3</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">pigeonVaultFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">3</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pigeonVaultFacetSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;8b7afe2e&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pigeonVaultFacetSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;db2e21bc&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">pigeonVaultFacetSelectors</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;32a2c5d0&#34;</span><span class="p">);</span>
@@ -2975,7 +2975,7 @@
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">success</span><span class="p">,</span> <span class="s">&#34;ETH failed to send&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Ensure everything is setup correctly
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">address</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">facetAddresses</span> <span class="o">=</span> <span class="n">IDiamondLoupe</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">pigeonDiamond</span><span class="p">)).</span><span class="n">facetAddresses</span><span class="p">();</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">address</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">facetAddresses</span> <span class="o">=</span> <span class="n">IDiamondLoupe</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">pigeonDiamond</span><span class="p">)).</span><span class="n">facetAddresses</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">assert</span><span class="p">(</span><span class="n">facetAddresses</span><span class="p">.</span><span class="n">length</span> <span class="o">==</span> <span class="mi">6</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="nb">assert</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">pigeonDiamond</span><span class="p">).</span><span class="nb">balance</span> <span class="o">==</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">value</span><span class="p">);</span>
@@ -3048,7 +3048,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LibDiamond</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDiamond.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IERC173</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../interfaces/IERC173.sol&#34;</span><span class="p">;</span>
@@ -3102,7 +3102,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">AppStorage</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibAppStorage.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LibDiamond</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDiamond.sol&#34;</span><span class="p">;</span>
@@ -3128,9 +3128,9 @@
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// receive() external payable {
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">//     emit Deposit(msg.sender, msg.value);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">// }
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     emit Deposit(msg.sender, msg.value);
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// }
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>There is a function called <code>emergencyWithdraw</code>, that will allow us to drain the diamond&rsquo;s ether. However, once again, we can only call it if we&rsquo;re the <code>owner</code>.</p>
@@ -3220,7 +3220,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">AppStorage</span><span class="p">,</span> <span class="n">Proposal</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibAppStorage.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LibDAO</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDAO.sol&#34;</span><span class="p">;</span>
@@ -3233,7 +3233,7 @@
 </span></span><span class="line"><span class="cl">    <span class="n">AppStorage</span> <span class="k">internal</span> <span class="n">s</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Admin functions
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">function</span> <span class="nf">setProposalThreshold</span><span class="p">(</span><span class="kt">uint256</span> <span class="n">_proposalThreshold</span><span class="p">)</span> <span class="k">external</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">setProposalThreshold</span><span class="p">(</span><span class="kt">uint256</span> <span class="n">_proposalThreshold</span><span class="p">)</span> <span class="k">external</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">LibDiamond</span><span class="p">.</span><span class="n">enforceIsContractOwner</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">        <span class="n">s</span><span class="p">.</span><span class="n">proposalThreshold</span> <span class="o">=</span> <span class="n">_proposalThreshold</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -3492,11 +3492,11 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">AppStorage</span><span class="p">,</span> <span class="n">Checkpoint</span><span class="p">,</span> <span class="n">LibAppStorage</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibAppStorage.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="c1">// import { LibERC20 } from &#34;../libraries/LibERC20.sol&#34;;
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kn">import</span> <span class="p">{</span><span class="n">LibDiamond</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDiamond.sol&#34;</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LibDiamond</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDiamond.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">ECDSA</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/ECDSA.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LibDAO</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../libraries/LibDAO.sol&#34;</span><span class="p">;</span>
@@ -3812,7 +3812,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">17</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IDiamondCut</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./interfaces/IDiamondCut.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IDiamondLoupe</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./interfaces/IDiamondLoupe.sol&#34;</span><span class="p">;</span>
@@ -3858,7 +3858,7 @@
 </span></span><span class="line"><span class="cl">        <span class="n">setup</span> <span class="o">=</span> <span class="n">Setup</span><span class="p">(</span><span class="n">_setup</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Claim all FTC
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">for</span> <span class="p">(</span><span class="kt">uint</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="p">(</span><span class="kt">uint</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">setup</span><span class="p">.</span><span class="n">claim</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -3868,7 +3868,7 @@
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">ftc</span><span class="p">.</span><span class="n">getCurrentVotes</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span><span class="n">_000_000</span> <span class="kc">ether</span><span class="p">,</span> <span class="s">&#34;Not 1mio votes&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Setup FakeOwnershipFacet
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ownershipFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">2</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">bytes4</span><span class="p">[]</span> <span class="k">memory</span> <span class="n">ownershipFacetSelectors</span> <span class="o">=</span> <span class="k">new</span> <span class="kt">bytes4</span><span class="p">[](</span><span class="mi">2</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ownershipFacetSelectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;8da5cb5b&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">ownershipFacetSelectors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kt">bytes4</span><span class="p">(</span><span class="s">hex&#34;f2fde38b&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
@@ -4229,7 +4229,7 @@
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

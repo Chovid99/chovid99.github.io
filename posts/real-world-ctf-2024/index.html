@@ -5,26 +5,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>Real World CTF 2024 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="Real World CTF 2024">
-  <meta name="twitter:description" content="Writeup for Real World CTF 2024">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="Real World CTF 2024">
+	<meta name="twitter:description" content="Writeup for Real World CTF 2024">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/real-world-ctf-2024/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="Real World CTF 2024">
-  <meta property="og:description" content="Writeup for Real World CTF 2024">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-01-28T23:54:28+07:00">
-    <meta property="article:modified_time" content="2024-01-29T12:49:06+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="Blockchain">
-    <meta property="article:tag" content="Evm">
-    <meta property="article:tag" content="Bridge">
-    <meta property="article:tag" content="2024">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="Real World CTF 2024">
+	<meta property="og:description" content="Writeup for Real World CTF 2024">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-01-28T23:54:28+07:00">
+		<meta property="article:modified_time" content="2024-01-29T12:49:06+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="Blockchain">
+		<meta property="article:tag" content="Evm">
+		<meta property="article:tag" content="Bridge">
+		<meta property="article:tag" content="2024">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -600,7 +600,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IL1ERC20Bridge</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./IL1ERC20Bridge.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IL2ERC20Bridge</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../L2/IL2ERC20Bridge.sol&#34;</span><span class="p">;</span>
@@ -623,7 +623,7 @@
 </span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">public</span> <span class="n">l2TokenBridge</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">public</span> <span class="n">weth</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// Maps L1 token to L2 token to balance of the L1 token deposited
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">mapping</span><span class="p">(</span><span class="kt">address</span> <span class="o">=&gt;</span> <span class="kd">mapping</span><span class="p">(</span><span class="kt">address</span> <span class="o">=&gt;</span> <span class="kt">uint256</span><span class="p">))</span> <span class="k">public</span> <span class="n">deposits</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">mapping</span><span class="p">(</span><span class="kt">address</span> <span class="o">=&gt;</span> <span class="kd">mapping</span><span class="p">(</span><span class="kt">address</span> <span class="o">=&gt;</span> <span class="kt">uint256</span><span class="p">))</span> <span class="k">public</span> <span class="n">deposits</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">constructor</span><span class="p">(</span><span class="kt">address</span> <span class="n">_l1messenger</span><span class="p">,</span> <span class="kt">address</span> <span class="n">_l2TokenBridge</span><span class="p">,</span> <span class="kt">address</span> <span class="n">_weth</span><span class="p">)</span> <span class="n">CrossDomainEnabled</span><span class="p">(</span><span class="n">_l1messenger</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">l2TokenBridge</span> <span class="o">=</span> <span class="n">_l2TokenBridge</span><span class="p">;</span>
@@ -754,13 +754,13 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">&gt;</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">.</span><span class="mi">0</span> <span class="o">&lt;</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">&gt;</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">.</span><span class="mi">0</span> <span class="o">&lt;</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">ICrossDomainMessenger</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./ICrossDomainMessenger.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">contract</span> <span class="nc">CrossDomainEnabled</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// Messenger contract used to send and recieve messages from the other domain.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">address</span> <span class="k">public</span> <span class="n">messenger</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">public</span> <span class="n">messenger</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="cm">/**
 </span></span></span><span class="line"><span class="cl"><span class="cm">     * @param _messenger Address of the CrossDomainMessenger on the current layer.
@@ -909,7 +909,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">ICrossDomainMessenger</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./ICrossDomainMessenger.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -964,7 +964,7 @@
 </span></span><span class="line"><span class="cl">        <span class="n">onlyRelayer</span>
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// anti reentrance
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="nb">require</span><span class="p">(</span><span class="n">xDomainMsgSender</span> <span class="o">==</span> <span class="n">DEFAULT_XDOMAIN_SENDER</span><span class="p">,</span> <span class="s">&#34;already in execution&#34;</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">xDomainMsgSender</span> <span class="o">==</span> <span class="n">DEFAULT_XDOMAIN_SENDER</span><span class="p">,</span> <span class="s">&#34;already in execution&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="kt">bytes</span> <span class="k">memory</span> <span class="n">xDomainCalldata</span> <span class="o">=</span> <span class="n">encodeXDomainCalldata</span><span class="p">(</span><span class="n">_target</span><span class="p">,</span> <span class="n">_sender</span><span class="p">,</span> <span class="n">_message</span><span class="p">,</span> <span class="n">_messageNonce</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
@@ -977,8 +977,8 @@
 </span></span><span class="line"><span class="cl">        <span class="n">xDomainMsgSender</span> <span class="o">=</span> <span class="n">DEFAULT_XDOMAIN_SENDER</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Mark the message as received if the call was successful. Ensures that a message can be
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// relayed multiple times in the case that the call reverted.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">if</span> <span class="p">(</span><span class="n">success</span> <span class="o">==</span> <span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// relayed multiple times in the case that the call reverted.
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">success</span> <span class="o">==</span> <span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">successfulMessages</span><span class="p">[</span><span class="n">xDomainCalldataHash</span><span class="p">]</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">            <span class="n">emit</span> <span class="n">RelayedMessage</span><span class="p">(</span><span class="n">xDomainCalldataHash</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -1364,7 +1364,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IL1ERC20Bridge</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;../L1/IL1ERC20Bridge.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">IL2ERC20Bridge</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./IL2ERC20Bridge.sol&#34;</span><span class="p">;</span>
@@ -1432,8 +1432,8 @@
 </span></span><span class="line"><span class="cl">        <span class="n">onlyFromCrossDomainAccount</span><span class="p">(</span><span class="n">l1TokenBridge</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// Check the target token is compliant and
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// verify the deposited token on L1 matches the L2 deposited token representation here
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">if</span> <span class="p">(</span><span class="n">ERC165Checker</span><span class="p">.</span><span class="n">supportsInterface</span><span class="p">(</span><span class="n">_l2Token</span><span class="p">,</span> <span class="mh">0x1d1d8b63</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">_l1Token</span> <span class="o">==</span> <span class="n">IL2StandardERC20</span><span class="p">(</span><span class="n">_l2Token</span><span class="p">).</span><span class="n">l1Token</span><span class="p">())</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// verify the deposited token on L1 matches the L2 deposited token representation here
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">ERC165Checker</span><span class="p">.</span><span class="n">supportsInterface</span><span class="p">(</span><span class="n">_l2Token</span><span class="p">,</span> <span class="mh">0x1d1d8b63</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">_l1Token</span> <span class="o">==</span> <span class="n">IL2StandardERC20</span><span class="p">(</span><span class="n">_l2Token</span><span class="p">).</span><span class="n">l1Token</span><span class="p">())</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">IL2StandardERC20</span><span class="p">(</span><span class="n">_l2Token</span><span class="p">).</span><span class="n">mint</span><span class="p">(</span><span class="n">_to</span><span class="p">,</span> <span class="n">_amount</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="n">emit</span> <span class="n">DepositFinalized</span><span class="p">(</span><span class="n">_l1Token</span><span class="p">,</span> <span class="n">_l2Token</span><span class="p">,</span> <span class="n">_from</span><span class="p">,</span> <span class="n">_to</span><span class="p">,</span> <span class="n">_amount</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
@@ -1601,7 +1601,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">20</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">library</span> <span class="n">Lib_PredeployAddresses</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">address</span> <span class="k">internal</span> <span class="k">constant</span> <span class="n">L2_CROSS_DOMAIN_MESSENGER</span> <span class="o">=</span> <span class="mh">0x420000000000000000000000000000000000CAFe</span><span class="p">;</span>
@@ -1794,7 +1794,7 @@
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

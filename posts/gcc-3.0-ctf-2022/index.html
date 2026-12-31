@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>GCC 3.0 CTF 2022 - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="GCC 3.0 CTF 2022">
-  <meta name="twitter:description" content="Writeup for GCC 3.0 CTF 2022 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="GCC 3.0 CTF 2022">
+	<meta name="twitter:description" content="Writeup for GCC 3.0 CTF 2022 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/gcc-3.0-ctf-2022/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="GCC 3.0 CTF 2022">
-  <meta property="og:description" content="Writeup for GCC 3.0 CTF 2022 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-01-11T06:36:00+07:00">
-    <meta property="article:modified_time" content="2025-11-16T10:05:30+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="GCC CTF">
-    <meta property="article:tag" content="Jsp">
-    <meta property="article:tag" content="Web">
-    <meta property="article:tag" content="Pwn">
-    <meta property="article:tag" content="Android">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="GCC 3.0 CTF 2022">
+	<meta property="og:description" content="Writeup for GCC 3.0 CTF 2022 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-01-11T06:36:00+07:00">
+		<meta property="article:modified_time" content="2025-11-16T10:05:30+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="GCC CTF">
+		<meta property="article:tag" content="Jsp">
+		<meta property="article:tag" content="Web">
+		<meta property="article:tag" content="Pwn">
+		<meta property="article:tag" content="Android">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -598,14 +598,14 @@ So to generate the password (which is the flag), we just need to do:
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.FileInputStream&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.File&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.InputStreamReader&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.net.URL&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.FileReader&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.BufferedReader&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">contentType</span><span class="o">=</span><span class="s">&#34;text/html&#34;</span><span class="w"> </span><span class="n">pageEncoding</span><span class="o">=</span><span class="s">&#34;UTF-8&#34;</span><span class="o">%&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;!</span><span class="n">DOCTYPE</span><span class="w"> </span><span class="n">html</span><span class="o">&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;</span><span class="n">html</span><span class="o">&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.File&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.InputStreamReader&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.net.URL&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.FileReader&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">import</span><span class="o">=</span><span class="s">&#34;java.io.BufferedReader&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;%</span><span class="nd">@page</span><span class="w"> </span><span class="n">contentType</span><span class="o">=</span><span class="s">&#34;text/html&#34;</span><span class="w"> </span><span class="n">pageEncoding</span><span class="o">=</span><span class="s">&#34;UTF-8&#34;</span><span class="o">%&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;!</span><span class="n">DOCTYPE</span><span class="w"> </span><span class="n">html</span><span class="o">&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;</span><span class="n">html</span><span class="o">&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="o">&lt;</span><span class="n">head</span><span class="o">&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="o">&lt;</span><span class="n">meta</span><span class="w"> </span><span class="n">http</span><span class="o">-</span><span class="n">equiv</span><span class="o">=</span><span class="s">&#34;Content-Type&#34;</span><span class="w"> </span><span class="n">content</span><span class="o">=</span><span class="s">&#34;text/html; charset=UTF-8&#34;</span><span class="o">&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="o">&lt;</span><span class="n">title</span><span class="o">&gt;</span><span class="n">Read</span><span class="w"> </span><span class="n">Text</span><span class="o">&lt;/</span><span class="n">title</span><span class="o">&gt;</span><span class="w">
@@ -624,7 +624,7 @@ So to generate the password (which is the flag), we just need to do:
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="o">%&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="o">&lt;/</span><span class="n">body</span><span class="o">&gt;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="o">&lt;/</span><span class="n">html</span><span class="o">&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&lt;/</span><span class="n">html</span><span class="o">&gt;</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>Below is the upload request that I use to upload the jsp file to <code>../../examples/jsp/jsp2/el/cho.jsp</code></p>
@@ -830,10 +830,10 @@ So to generate the password (which is the flag), we just need to do:
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">//gcc -o challenge -no-pie -fno-stack-protector challenges.c
 </span></span></span><span class="line"><span class="cl"><span class="c1">//LD_PRELOAD=./libc-2.27.so ./ld-2.27.so ./challenge
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">not_vulnerable</span><span class="p">(){</span>
 </span></span><span class="line"><span class="cl">	<span class="kt">char</span> <span class="n">buf</span><span class="p">[</span><span class="mi">80</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nf">read</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="p">,</span> <span class="mh">0x1000</span><span class="p">);</span> 
@@ -1123,7 +1123,7 @@ So to generate the password (which is the flag), we just need to do:
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

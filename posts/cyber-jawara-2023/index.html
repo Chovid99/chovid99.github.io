@@ -5,27 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
         <title>Cyber Jawara 2023 Writeup - Chovid99&#39;s Blog</title><meta name="Description" content="Security&#39;s blog made by Chovid99">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
-  <meta name="twitter:title" content="Cyber Jawara 2023 Writeup">
-  <meta name="twitter:description" content="Writeup for Cyber Jawara 2023 by Chovid99">
-      <meta name="twitter:site" content="@Chovid99">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta name="twitter:title" content="Cyber Jawara 2023 Writeup">
+	<meta name="twitter:description" content="Writeup for Cyber Jawara 2023 by Chovid99">
+			<meta name="twitter:site" content="@Chovid99">
 <meta property="og:url" content="https://chovid99.github.io/posts/cyber-jawara-2023/">
-  <meta property="og:site_name" content="Chovid99&#39;s Blog">
-  <meta property="og:title" content="Cyber Jawara 2023 Writeup">
-  <meta property="og:description" content="Writeup for Cyber Jawara 2023 by Chovid99">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2023-12-03T21:09:30+07:00">
-    <meta property="article:modified_time" content="2023-12-04T16:17:44+07:00">
-    <meta property="article:tag" content="Writeup">
-    <meta property="article:tag" content="Cyber Jawara">
-    <meta property="article:tag" content="2023">
-    <meta property="article:tag" content="Pwn">
-    <meta property="article:tag" content="Heap">
-    <meta property="article:tag" content="Tcache">
-    <meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
+	<meta property="og:site_name" content="Chovid99&#39;s Blog">
+	<meta property="og:title" content="Cyber Jawara 2023 Writeup">
+	<meta property="og:description" content="Writeup for Cyber Jawara 2023 by Chovid99">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-12-03T21:09:30+07:00">
+		<meta property="article:modified_time" content="2023-12-04T16:17:44+07:00">
+		<meta property="article:tag" content="Writeup">
+		<meta property="article:tag" content="Cyber Jawara">
+		<meta property="article:tag" content="2023">
+		<meta property="article:tag" content="Pwn">
+		<meta property="article:tag" content="Heap">
+		<meta property="article:tag" content="Tcache">
+		<meta property="og:image" content="https://chovid99.github.io/C99-web-card.png">
 <meta name="application-name" content="Chovid99&#39;s Blog">
 <meta name="apple-mobile-web-app-title" content="Chovid99&#39;s Blog"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -198,8 +198,8 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">void</span> <span class="kr">__fastcall</span> <span class="n">__noreturn</span> <span class="nf">main</span><span class="p">(</span><span class="kr">__int64</span> <span class="n">a1</span><span class="p">,</span> <span class="kt">char</span> <span class="o">**</span><span class="n">a2</span><span class="p">,</span> <span class="kt">char</span> <span class="o">**</span><span class="n">a3</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="n">chunk_struct</span> <span class="n">main_arr</span><span class="p">;</span> <span class="c1">// [rsp+0h] [rbp-650h] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v4</span><span class="p">;</span> <span class="c1">// [rsp+648h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v4</span><span class="p">;</span> <span class="c1">// [rsp+648h] [rbp-8h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">v4</span> <span class="o">=</span> <span class="nf">__readfsqword</span><span class="p">(</span><span class="mh">0x28u</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">pre_setup_17A1</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">puts</span><span class="p">(</span><span class="s">&#34;Cyber Jawara 2023: Break this Notes with Infinite Loop&#34;</span><span class="p">);</span>
@@ -243,8 +243,8 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 </span></span><span class="line"><span class="cl"><span class="n">chunk_struct</span> <span class="o">*</span><span class="kr">__fastcall</span> <span class="nf">init_main_arr_1269</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="n">chunk_struct</span> <span class="o">*</span><span class="n">result</span><span class="p">;</span> <span class="c1">// rax
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kr">__int8</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [rsp+17h] [rbp-1h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kr">__int8</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// [rsp+17h] [rbp-1h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">result</span> <span class="o">=</span> <span class="n">main_arr</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">  <span class="n">main_arr</span><span class="o">-&gt;</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">  <span class="k">for</span> <span class="p">(</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mh">0xC7u</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span> <span class="p">)</span>
@@ -298,7 +298,7 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">void</span> <span class="kr">__fastcall</span> <span class="n">__noreturn</span> <span class="nf">main_func_1496</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">v1</span><span class="p">;</span> <span class="c1">// eax
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="k">while</span> <span class="p">(</span> <span class="mi">1</span> <span class="p">)</span>
 </span></span><span class="line"><span class="cl">  <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">v1</span> <span class="o">=</span> <span class="nf">print_menu_152E</span><span class="p">();</span>
@@ -367,7 +367,7 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">ssize_t</span> <span class="kr">__fastcall</span> <span class="nf">add_15FD</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="kt">void</span> <span class="o">*</span><span class="n">s</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Payload: &#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="p">)</span><span class="nf">alloc_chunk_130D</span><span class="p">(</span><span class="n">main_arr</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">memset</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mh">0x64uLL</span><span class="p">);</span>
@@ -377,8 +377,8 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 </span></span><span class="line"><span class="cl"><span class="kr">__int64</span> <span class="kr">__fastcall</span> <span class="nf">alloc_chunk_130D</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="kt">uint8_t</span> <span class="n">v1</span><span class="p">;</span> <span class="c1">// al
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">char</span> <span class="o">*</span><span class="n">ptr_to_data</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">char</span> <span class="o">*</span><span class="n">ptr_to_data</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">ptr_to_data</span> <span class="o">=</span> <span class="p">(</span><span class="kt">char</span> <span class="o">*</span><span class="p">)</span><span class="nf">malloc</span><span class="p">(</span><span class="mi">8uLL</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="o">*</span><span class="p">(</span><span class="n">_QWORD</span> <span class="o">*</span><span class="p">)</span><span class="n">ptr_to_data</span> <span class="o">=</span> <span class="nf">malloc</span><span class="p">(</span><span class="mh">0x64uLL</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="n">v1</span> <span class="o">=</span> <span class="n">main_arr</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
@@ -426,9 +426,9 @@ During this weekend, I have been competing in the Cyber Jawara CTF 2023 with my 
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="kr">__fastcall</span> <span class="nf">view_1665</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">data</span><span class="p">;</span> <span class="c1">// rax
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">int</span> <span class="n">idx</span><span class="p">;</span> <span class="c1">// [rsp+14h] [rbp-Ch] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v4</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">idx</span><span class="p">;</span> <span class="c1">// [rsp+14h] [rbp-Ch] BYREF
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v4</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">v4</span> <span class="o">=</span> <span class="nf">__readfsqword</span><span class="p">(</span><span class="mh">0x28u</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Index: &#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="p">(</span><span class="kt">unsigned</span> <span class="kt">int</span><span class="p">)</span><span class="nf">__isoc99_scanf</span><span class="p">(</span><span class="s">&#34;%d&#34;</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">idx</span><span class="p">)</span> <span class="p">)</span>
@@ -484,8 +484,8 @@ After this validation, it will return to use the contents of the chunk.</li>
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="kr">__fastcall</span> <span class="nf">destroy_1705</span><span class="p">(</span><span class="n">chunk_struct</span> <span class="o">*</span><span class="n">main_arr</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">idx</span><span class="p">;</span> <span class="c1">// [rsp+14h] [rbp-Ch] BYREF
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v3</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
+</span></span></span><span class="line"><span class="cl">  <span class="kt">unsigned</span> <span class="kr">__int64</span> <span class="n">v3</span><span class="p">;</span> <span class="c1">// [rsp+18h] [rbp-8h]
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="n">v3</span> <span class="o">=</span> <span class="nf">__readfsqword</span><span class="p">(</span><span class="mh">0x28u</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;Enter the index of the note to destroy: &#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="p">(</span><span class="kt">unsigned</span> <span class="kt">int</span><span class="p">)</span><span class="nf">__isoc99_scanf</span><span class="p">(</span><span class="s">&#34;%d&#34;</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">idx</span><span class="p">)</span> <span class="p">)</span>
@@ -913,7 +913,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span><span class="line"><span class="cl">            <span class="nf">malloc_printerr</span> <span class="p">(</span><span class="s">&#34;malloc(): memory corruption (fast)&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="nf">check_remalloced_chunk</span> <span class="p">(</span><span class="n">av</span><span class="p">,</span> <span class="n">victim</span><span class="p">,</span> <span class="n">nb</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="cp">#if USE_TCACHE
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>            <span class="cm">/* While we&#39;re here, if we see other chunks of the same size,
+</span></span></span><span class="line"><span class="cl">            <span class="cm">/* While we&#39;re here, if we see other chunks of the same size,
 </span></span></span><span class="line"><span class="cl"><span class="cm">             stash them in the tcache.  */</span>
 </span></span><span class="line"><span class="cl">            <span class="kt">size_t</span> <span class="n">tc_idx</span> <span class="o">=</span> <span class="nf">csize2tidx</span> <span class="p">(</span><span class="n">nb</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">tcache</span> <span class="o">&amp;&amp;</span> <span class="n">tc_idx</span> <span class="o">&lt;</span> <span class="n">mp_</span><span class="p">.</span><span class="n">tcache_bins</span><span class="p">)</span>
@@ -938,7 +938,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span><span class="line"><span class="cl">                <span class="p">}</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="cp">#endif
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>            <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="nf">chunk2mem</span> <span class="p">(</span><span class="n">victim</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">            <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="nf">chunk2mem</span> <span class="p">(</span><span class="n">victim</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="nf">alloc_perturb</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">bytes</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="n">p</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">}</span>
@@ -1029,7 +1029,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span><span class="line"><span class="cl">                <span class="p">}</span>
 </span></span><span class="line"><span class="cl">            <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="cp">#endif
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>            <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="nf">chunk2mem</span> <span class="p">(</span><span class="n">victim</span><span class="p">);</span>
+</span></span></span><span class="line"><span class="cl">            <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="nf">chunk2mem</span> <span class="p">(</span><span class="n">victim</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="nf">alloc_perturb</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">bytes</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="n">p</span><span class="p">;</span>
 </span></span></code></pre></td></tr></table>
@@ -1753,25 +1753,25 @@ After this validation, it will return to use the contents of the chunk.</li>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-Dockerfile" data-lang="Dockerfile"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:22.04</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ENV</span> DEBIAN_FRONTEND noninteractive<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">ENV</span> DEBIAN_FRONTEND noninteractive<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> apt-get update<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> apt-get install python3 -qy<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> apt install git gdb nano -y<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> git clone https://github.com/pwndbg/pwndbg <span class="o">&amp;&amp;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl"><span class="se"></span>    <span class="nb">cd</span> pwndbg <span class="o">&amp;&amp;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl"><span class="se"></span>    ./setup.sh<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> apt-get update<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> apt-get install python3 -qy<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> apt install git gdb nano -y<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> git clone https://github.com/pwndbg/pwndbg <span class="o">&amp;&amp;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">    <span class="nb">cd</span> pwndbg <span class="o">&amp;&amp;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">    ./setup.sh<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">COPY</span> ynetd /<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">COPY</span> chall /app<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> ynetd /<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> chall /app<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> <span class="nb">echo</span> <span class="s1">&#39;CJ2023{test_flag}&#39;</span> &gt; /flag-<span class="sb">`</span>tr -dc A-Za-z0-9 &lt; /dev/urandom <span class="p">|</span> head -c 20<span class="sb">`</span>.txt<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> <span class="nb">echo</span> <span class="s1">&#39;CJ2023{test_flag}&#39;</span> &gt; /flag-<span class="sb">`</span>tr -dc A-Za-z0-9 &lt; /dev/urandom <span class="p">|</span> head -c 20<span class="sb">`</span>.txt<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">EXPOSE</span><span class="w"> </span><span class="s">13337</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">EXPOSE</span><span class="w"> </span><span class="s">13337</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">CMD</span> /ynetd -p <span class="m">13337</span> <span class="s2">&#34;timeout 60 python3 -u ./runner.py 2&gt;/dev/null&#34;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">CMD</span> /ynetd -p <span class="m">13337</span> <span class="s2">&#34;timeout 60 python3 -u ./runner.py 2&gt;/dev/null&#34;</span><span class="err">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>We also need to modify the <code>docker-compose.yml</code> file so that we can debug running process with <code>gdb</code>. Below is the modified <code>docker-compose.yml</code> file.</p>
@@ -1791,7 +1791,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-yml" data-lang="yml"><span class="line"><span class="cl"><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;3&#39;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">blink</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w">
@@ -2499,7 +2499,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span></span><span class="line"><span class="cl"><span class="s1">stage_3: ; smuggle shellcode
 </span></span></span><span class="line"><span class="cl"><span class="s1">    add r9, 0x33150 ; set it to rwx+0x150
 </span></span></span><span class="line"><span class="cl"><span class="s1">    mov rbx, r9 ; store it in rbx, because we will need this address later
-</span></span></span><span class="line"><span class="cl"><span class="s1"></span><span class="si">{</span><span class="n">shellcode_payload</span><span class="si">}</span><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="si">{</span><span class="n">shellcode_payload</span><span class="si">}</span><span class="s1">
 </span></span></span><span class="line"><span class="cl"><span class="s1">    jmp stage_4
 </span></span></span><span class="line"><span class="cl"><span class="s1">
 </span></span></span><span class="line"><span class="cl"><span class="s1">stage_4: ; for now, set stage_4 to infinite loop first
@@ -2706,7 +2706,7 @@ After this validation, it will return to use the contents of the chunk.</li>
 </span></span></span><span class="line"><span class="cl"><span class="s1">stage_3: ; smuggle shellcode
 </span></span></span><span class="line"><span class="cl"><span class="s1">    add r9, 0x33150 ; set it to rwx+0x150
 </span></span></span><span class="line"><span class="cl"><span class="s1">    mov rbx, r9 ; store it in rbx, because we will need this address later
-</span></span></span><span class="line"><span class="cl"><span class="s1"></span><span class="si">{</span><span class="n">shellcode_payload</span><span class="si">}</span><span class="s1">
+</span></span></span><span class="line"><span class="cl"><span class="si">{</span><span class="n">shellcode_payload</span><span class="si">}</span><span class="s1">
 </span></span></span><span class="line"><span class="cl"><span class="s1">    jmp stage_4
 </span></span></span><span class="line"><span class="cl"><span class="s1">
 </span></span></span><span class="line"><span class="cl"><span class="s1">stage_4: ; overwrite strlen got + trigger malloc/free error
@@ -3501,7 +3501,7 @@ $$</p>
 </div>
 </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2025</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
+        <div class="footer-container"><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank"></a></span></div>
         </div>
     </footer></div>
 
